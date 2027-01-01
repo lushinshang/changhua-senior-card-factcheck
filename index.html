@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>彰化縣長青幸福卡福利全攻略（8 大補助項目・2027 最新版）</title>
-  <meta name="description" content="一次看懂彰化縣長青幸福卡每月 1,000 點能用在哪裡：公車客運、國道客運 6 條、臺鐵 45 點、特約計程車 85 點、104 家合約診所、觀光旅遊 300 點、國民運動中心、農漁會 200 點，附最新官方連結與申辦補卡教學。">
+  <title>彰化縣長青幸福卡・長輩圖卡版（2027 最新）</title>
+  <meta name="description" content="專為長輩設計的彰化縣長青幸福卡全圖卡指南：一圖看懂 8 大福利、交通 4 大補助、診所旅遊運動農漁會、辦卡補卡與注意事項，點擊圖片即可放大。">
   <style>
     :root {
       --bg: #f9f7f4;
@@ -14,18 +14,8 @@
       --text-secondary: #524f49;
       --border: #e2dbd0;
       --accent: #2c5e4f;
-      --accent-soft: #e6f0ec;
-      --transport: #1f5f8b;
-      --transport-bg: #e7f1f8;
-      --medical: #8b3a3a;
-      --medical-bg: #f9ecec;
-      --leisure: #6d4c9a;
-      --leisure-bg: #f1ebf8;
-      --daily: #8a5300;
-      --daily-bg: #fdf3df;
-      --warn-border: #f0d399;
-      --shadow: 0 4px 18px rgba(26, 26, 26, 0.05);
-      --radius: 14px;
+      --shadow: 0 8px 28px rgba(26, 26, 26, 0.08);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -36,93 +26,9 @@
       background: var(--bg);
       color: var(--text);
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 18px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.5;
       letter-spacing: 0;
-    }
-
-    /* Summary Banner + Lightbox */
-    figure.summary-figure {
-      margin: 18px auto 8px;
-      padding: 0 16px;
-      max-width: 820px;
-      text-align: center;
-    }
-    figure.summary-figure img {
-      width: 100%;
-      max-width: 720px;
-      display: block;
-      margin: 0 auto;
-      border-radius: 14px;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
-      background: #f9f7f4;
-      box-shadow: 0 8px 28px rgba(26, 26, 26, 0.1);
-      cursor: zoom-in;
-      border: 1px solid var(--border);
-    }
-    figure.summary-figure figcaption {
-      margin-top: 8px;
-      font-size: 14.5px;
-      color: var(--text-secondary);
-    }
-    @media (max-width: 640px) {
-      figure.summary-figure img {
-        aspect-ratio: 9 / 16;
-        max-width: 360px;
-      }
-    }
-
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(26, 26, 26, 0.9);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      cursor: zoom-out;
-    }
-    .lightbox.is-open { display: flex; }
-    .lightbox img {
-      max-width: 96vw;
-      max-height: 92vh;
-      width: auto;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
-    }
-    .lightbox-hint {
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .card-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      font-size: 24px;
-      flex-shrink: 0;
-      margin-right: 10px;
-      vertical-align: middle;
-    }
-    .icon-transport { background: var(--transport-bg); }
-    .icon-medical   { background: var(--medical-bg); }
-    .icon-leisure   { background: var(--leisure-bg); }
-    .icon-daily     { background: var(--daily-bg); }
-    .title-wrap {
-      display: flex;
-      align-items: center;
-      flex: 1 1 240px;
     }
 
     a {
@@ -131,455 +37,130 @@
       text-underline-offset: 3px;
       word-break: break-word;
     }
-    a:hover { opacity: 0.8; }
 
-    /* Sticky Nav */
+    /* Sticky Quick Jump Bar */
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 50;
       height: 58px;
-      background: rgba(249, 247, 244, 0.94);
+      background: rgba(249, 247, 244, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
-
     .sticky-nav-inner {
-      max-width: 1120px;
+      max-width: 760px;
       height: 100%;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
       white-space: nowrap;
     }
     .sticky-nav-inner::-webkit-scrollbar { display: none; }
 
-    .nav-brand {
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--text);
-      text-decoration: none;
-      padding-right: 10px;
-      border-right: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .nav-link {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 999px;
-      flex-shrink: 0;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .nav-link:hover {
-      background: var(--surface-muted);
-      color: var(--text);
-      opacity: 1;
-    }
-
-    /* Container */
-    .page-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 26px 18px 64px;
-    }
-    .content-col {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    /* Hero */
-    header.hero {
-      padding: 16px 0 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
+    .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
+      gap: 4px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.62rem, 4.2vw, 2.75rem);
-      line-height: 1.28;
-      font-weight: 800;
-      text-wrap: balance;
-    }
-
-    h2 {
-      margin: 34px 0 14px;
-      font-size: clamp(1.32rem, 2.5vw, 1.65rem);
-      line-height: 1.32;
-      font-weight: 800;
-      text-wrap: balance;
-    }
-
-    .hero-lead {
-      margin: 0 0 16px;
-      font-size: 16.5px;
-      color: var(--text-secondary);
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Highlights Strip */
-    .quick-stats {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .quick-stat {
+      color: var(--text);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 12px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .quick-stat strong {
-      display: block;
-      font-size: 1.5rem;
-      line-height: 1.2;
-      color: var(--accent);
-    }
-
-    .quick-stat span {
-      display: block;
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* Intro Box */
-    .intro-box {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .intro-box h3 {
-      margin: 0 0 8px;
-      font-size: 1.02rem;
-    }
-    .intro-box ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-    .intro-box li {
-      margin-bottom: 5px;
-    }
-
-    /* Filter Bar */
-    .controls {
-      margin: 18px 0 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
+      border: 1.5px solid var(--border);
+      text-decoration: none;
       padding: 7px 14px;
       border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .filter-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-    .filter-btn.is-active {
+    .nav-pill:hover {
       background: var(--accent);
       border-color: var(--accent);
       color: #fffdfa;
     }
 
-    .search-input {
-      flex: 1 1 200px;
-      max-width: 260px;
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-    }
-    .search-input:focus {
-      outline: 2px solid var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    /* Benefit Cards */
-    .cards-list {
+    /* Poster Gallery */
+    main.gallery {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      gap: 22px;
     }
 
-    .benefit-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 74px;
-    }
-    .benefit-card.is-hidden { display: none; }
-
-    .benefit-card[data-cat="transport"] { border-left: 5px solid var(--transport); }
-    .benefit-card[data-cat="medical"]   { border-left: 5px solid var(--medical); }
-    .benefit-card[data-cat="leisure"]   { border-left: 5px solid var(--leisure); }
-    .benefit-card[data-cat="daily"]     { border-left: 5px solid var(--daily); }
-
-    .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px 12px;
-      margin-bottom: 10px;
-    }
-
-    .card-title {
+    figure.poster-card {
       margin: 0;
-      font-size: 1.12rem;
-      line-height: 1.38;
-      font-weight: 800;
-      flex: 1 1 220px;
-    }
-
-    .perk-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .pill-transport { background: var(--transport-bg); color: var(--transport); }
-    .pill-medical   { background: var(--medical-bg); color: var(--medical); }
-    .pill-leisure   { background: var(--leisure-bg); color: var(--leisure); }
-    .pill-daily     { background: var(--daily-bg); color: var(--daily); }
-
-    .card-body ul {
-      margin: 8px 0 10px;
-      padding-left: 20px;
-    }
-    .card-body li {
-      margin-bottom: 6px;
-    }
-    .card-body p {
-      margin: 8px 0;
-    }
-
-    .tip-box {
-      background: var(--daily-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      margin: 10px 0;
-      color: #5c3700;
-    }
-
-    .new-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: #2c5e4f;
-      color: #fffdfa;
-      padding: 1px 7px;
-      border-radius: 6px;
-      margin-left: 6px;
-      vertical-align: 1px;
-    }
-
-    details.sub-list {
-      margin: 10px 0 6px;
-      background: var(--surface-muted);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14.5px;
-    }
-    details.sub-list summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--text);
-    }
-    details.sub-list ol, details.sub-list ul {
-      margin: 8px 0 2px;
-      padding-left: 22px;
-    }
-    details.sub-list li {
-      margin-bottom: 4px;
-    }
-
-    .card-source {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 32px 18px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--text-secondary);
-    }
-
-    /* SVG Bar Chart & Interactive Animations */
-    .visual-card {
-      margin-top: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-    .visual-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
-    .visual-caption {
-      margin: 0 0 14px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    @keyframes growBar {
-      from { transform: scaleX(0); }
-      to   { transform: scaleX(1); }
-    }
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -24; }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .anim-bar {
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .bar-list {
+      width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-    .bar-item {
-      display: grid;
-      grid-template-columns: 168px 1fr;
-      gap: 10px 12px;
       align-items: center;
+      scroll-margin-top: 72px;
     }
-    .bar-label {
+
+    figure.poster-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--bg);
+      cursor: zoom-in;
+    }
+
+    /* First poster uses 16:9 on desktop, 9:16 on mobile */
+    figure.poster-hero img {
+      max-width: 760px;
+    }
+    /* Portrait 9:16 posters stay comfortable on desktop and full-width on mobile */
+    figure.poster-portrait img {
+      max-width: 520px;
+    }
+
+    figcaption.poster-hint {
+      margin-top: 8px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--text);
-    }
-    .bar-track {
-      position: relative;
-      height: 26px;
-      background: var(--surface-muted);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 8px;
-      width: var(--w);
-      transform-origin: left center;
-      animation: growBar 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-    .bar-val {
-      position: absolute;
-      right: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .bar-val.on-dark {
-      left: 10px;
-      right: auto;
-      color: #fffdfa;
-    }
-    @media (max-width: 640px) {
-      .bar-item {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-      .bar-label {
-        font-size: 13.5px;
-      }
+      color: var(--text-secondary);
+      text-align: center;
     }
 
-    .flow-line {
-      stroke-dasharray: 6 6;
-      animation: dashFlow 1.2s linear infinite;
+    /* Interactive Animated SVG Simulator (Minimal Text) */
+    .sim-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 72px;
     }
-
+    .sim-title {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+    }
     .sim-arc {
       transition: stroke-dasharray 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                   stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .sim-grid {
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      gap: 18px;
-      align-items: center;
+    @media (prefers-reduced-motion: reduce) {
+      .sim-arc { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+    .sim-donut-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
     }
     .sim-controls {
       display: flex;
@@ -591,728 +172,285 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13.5px;
       background: var(--surface-muted);
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
     }
-    .sim-row label {
-      font-weight: 600;
+    .sim-label {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .sim-dot {
-      width: 10px;
-      height: 10px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       flex-shrink: 0;
     }
     .sim-stepper {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       flex-shrink: 0;
     }
     .sim-btn {
-      width: 26px;
-      height: 26px;
-      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 20px;
       line-height: 1;
       cursor: pointer;
     }
-    .sim-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sim-btn:active { background: var(--accent); color: #fffdfa; border-color: var(--accent); }
     .sim-val {
       min-width: 22px;
       text-align: center;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
-    .sim-footer {
-      margin-top: 10px;
+    .sim-bottom {
+      margin-top: 12px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 700;
     }
     .sim-reset {
       appearance: none;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface);
-      color: var(--text-secondary);
+      color: var(--text);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .sim-reset:hover { border-color: var(--accent); color: var(--accent); }
 
-    @media (prefers-reduced-motion: reduce) {
-      .bar-fill, .anim-bar, .flow-line { animation: none; }
-      .sim-arc { transition: none; }
-      html { scroll-behavior: auto; }
-    }
-
-    /* Info Grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 14px;
-    }
-    .info-card {
+    /* Collapsed Family Reference Links */
+    details.family-sources {
+      width: 100%;
+      max-width: 520px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 74px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
     }
-    .info-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.02rem;
-    }
-    .info-card ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 14.5px;
-    }
-    .info-card li {
-      margin-bottom: 5px;
-    }
-
-    .not-included {
-      margin-top: 18px;
-      background: var(--medical-bg);
-      border: 1px solid #e6c6c6;
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      color: #5b2020;
-    }
-    .not-included h3 {
-      margin: 0 0 8px;
-      font-size: 1.02rem;
-    }
-    .not-included ul {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 14.5px;
-    }
-    .not-included li { margin-bottom: 5px; }
-
-    footer {
-      margin-top: 38px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
+    details.family-sources summary {
+      cursor: pointer;
+      font-weight: 700;
       color: var(--text-secondary);
       text-align: center;
     }
+    details.family-sources ul {
+      margin: 10px 0 2px;
+      padding-left: 18px;
+    }
+    details.family-sources li {
+      margin-bottom: 5px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(26, 26, 26, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-hint {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 15px;
+      font-weight: 700;
+    }
 
     @media (max-width: 640px) {
-      .quick-stats { grid-template-columns: 1fr; }
-      .info-grid { grid-template-columns: 1fr; }
-      .sim-grid { grid-template-columns: 1fr; }
-      .controls { flex-direction: column; align-items: stretch; }
-      .search-input { max-width: none; }
-      .benefit-card { padding: 16px; }
+      figure.poster-hero img { max-width: 100%; }
+      figure.poster-portrait img { max-width: 100%; }
+      .sticky-nav-inner { justify-content: flex-start; }
     }
   </style>
 </head>
 <body>
-  <figure class="summary-figure">
-    <picture>
-      <source media="(max-width: 640px)" srcset="images/summary-mobile.png">
-      <img src="images/summary-desktop.png" alt="彰化縣長青幸福卡一圖看懂 8 大福利資訊圖表：每月 1,000 點，公車、國道客運、臺鐵、計程車、診所、觀光旅遊、運動中心、農漁會">
-    </picture>
-    <figcaption>👆 點擊圖片可放大看大字版</figcaption>
-  </figure>
-
-  <nav class="sticky-nav" aria-label="章節導覽">
+  <nav class="sticky-nav" aria-label="快速跳轉">
     <div class="sticky-nav-inner">
-      <a class="nav-brand" href="#top">彰化長青幸福卡</a>
-      <a class="nav-link" href="#benefits">8 大福利</a>
-      <a class="nav-link" href="#bus">公車客運</a>
-      <a class="nav-link" href="#highway">國道客運</a>
-      <a class="nav-link" href="#tra">臺鐵</a>
-      <a class="nav-link" href="#taxi">計程車</a>
-      <a class="nav-link" href="#clinic">合約診所</a>
-      <a class="nav-link" href="#travel">觀光旅遊</a>
-      <a class="nav-link" href="#sports">運動中心</a>
-      <a class="nav-link" href="#farmers">農漁會</a>
-      <a class="nav-link" href="#apply">申辦與規定</a>
-      <a class="nav-link" href="#sources">官方來源</a>
+      <a class="nav-pill" href="#poster-all">🌟 總覽</a>
+      <a class="nav-pill" href="#poster-transport">🚌 搭車</a>
+      <a class="nav-pill" href="#poster-life">🏥 生活</a>
+      <a class="nav-pill" href="#poster-apply">📝 辦卡</a>
+      <a class="nav-pill" href="#simulator">🧮 試算</a>
     </div>
   </nav>
 
-  <main class="page-wrap" id="top">
-    <div class="content-col">
-      <header class="hero">
-        <div class="eyebrow">2027 最新整理・附官方原文連結</div>
-        <h1>彰化縣長青幸福卡<br>有哪些福利？</h1>
-        <p class="hero-lead">一張卡每月自動匯入 <strong>1,000 點</strong>（1 點＝1 元），從搭公車、火車、計程車，到看診、運動、旅遊跟農漁會買菜都能折抵。這頁幫你一次整理好 8 大類補助與使用眉角。</p>
-        <div class="meta-row">
-          <span>📅 資料基準日：2027/01/01（民國 116 年 1 月 1 日）</span>
-          <span>🏛️ 依據：彰化縣政府社會處公開公告與附件</span>
-        </div>
-      </header>
+  <main class="gallery">
+    <!-- Poster 1: Overview (16:9 desktop / 9:16 mobile) -->
+    <figure class="poster-card poster-hero" id="poster-all">
+      <picture>
+        <source media="(max-width: 640px)" srcset="images/summary-mobile.png">
+        <img src="images/summary-desktop.png" alt="彰化縣長青幸福卡一圖看懂 8 大福利：每月 1,000 點，公車、國道客運、臺鐵、計程車、診所、旅遊、運動中心、農漁會">
+      </picture>
+      <figcaption class="poster-hint">👆 點擊圖片可放大看大字</figcaption>
+    </figure>
 
-      <section class="quick-stats" aria-label="重點數字">
-        <div class="quick-stat">
-          <strong>1,000 點</strong>
-          <span>每月免費額度（不累計）</span>
-        </div>
-        <div class="quick-stat">
-          <strong>8 大類</strong>
-          <span>交通、就醫、旅遊、運動、消費</span>
-        </div>
-        <div class="quick-stat">
-          <strong>悠遊卡</strong>
-          <span>2025 年起統一合作票證</span>
-        </div>
-      </section>
+    <!-- Poster 2: Transport 4 Benefits -->
+    <figure class="poster-card poster-portrait" id="poster-transport">
+      <img src="images/transport-mobile.png" alt="搭車超划算：交通 4 大補助 — 公車全額折抵、國道客運現行 6 條、臺鐵最高 45 點、特約計程車每趟 85 點日限 4 趟">
+      <figcaption class="poster-hint">👆 點擊放大・搭車 4 寶</figcaption>
+    </figure>
 
-      <section class="intro-box" aria-label="申請資格與票證提醒">
-        <h3>誰可以辦？辦之前先看這 3 件事</h3>
-        <ul>
-          <li><strong>申請資格</strong>：設籍彰化縣，且符合以下任一條件 — <strong>年滿 65 歲長者</strong>、<strong>領有身心障礙證明者</strong>（核發愛心卡）、<strong>年滿 55 歲以上原住民</strong>。</li>
-          <li><strong>點數規則</strong>：每月配發 <strong>1,000 點</strong>（1 點＝新臺幣 1 元），當月沒用完<strong>不跨月累計</strong>；截至 2027/01/01 尚無點數調整新制。</li>
-          <li><strong>舊「一卡通」提醒</strong>：縣府自 <strong>114 年（2025 年）起</strong> 僅與<strong>悠遊卡</strong>合作。舊版一卡通仍可搭車，但 <strong>114/07/01 起</strong> 無法用於診所、旅行社，且不支援運動中心與農漁會扣點，建議換發悠遊卡。</li>
-        </ul>
-      </section>
+    <!-- Poster 3: Clinic, Travel, Sports, Farmers -->
+    <figure class="poster-card poster-portrait" id="poster-life">
+      <img src="images/life-mobile.png" alt="生活超好用：合約診所 50/40 點共 104 家、觀光旅遊 300 點、國民運動中心游泳 50 體適能 30、簽約農漁會每月上限 200 點">
+      <figcaption class="poster-hint">👆 點擊放大・看診 / 旅遊 / 運動 / 買菜</figcaption>
+    </figure>
 
-      <section class="visual-card" aria-label="單次與每月補助額度動態長條圖">
-        <h3>📊 一張圖看懂：各項目最高能抵多少點？</h3>
-        <p class="visual-caption">所有項目共用每月 1,000 點總額度（超出金額以自費錢包或現金支付）。</p>
-        <div class="bar-list">
-          <div class="bar-item">
-            <span class="bar-label">觀光旅遊（每趟）</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="--w:100%;background:#6d4c9a;"></div>
-              <span class="bar-val on-dark">300 點</span>
-            </div>
-          </div>
-          <div class="bar-item">
-            <span class="bar-label">農漁會（每月上限）</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="--w:66.7%;background:#8a5300;"></div>
-              <span class="bar-val on-dark">200 點</span>
-            </div>
-          </div>
-          <div class="bar-item">
-            <span class="bar-label">特約計程車（每趟）</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="--w:28.3%;background:#1f5f8b;"></div>
-              <span class="bar-val">85 點 × 4 趟/日</span>
-            </div>
-          </div>
-          <div class="bar-item">
-            <span class="bar-label">合約診所（每次）</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="--w:16.7%;background:#8b3a3a;"></div>
-              <span class="bar-val">50 點（偏鄉 40 點）</span>
-            </div>
-          </div>
-          <div class="bar-item">
-            <span class="bar-label">運動中心・游泳（次）</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="--w:16.7%;background:#6d4c9a;"></div>
-              <span class="bar-val">50 點（不限時）</span>
-            </div>
-          </div>
-          <div class="bar-item">
-            <span class="bar-label">臺鐵（每趟）</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="--w:15%;background:#1f5f8b;"></div>
-              <span class="bar-val">45 點（縣內 9 站）</span>
-            </div>
-          </div>
-          <div class="bar-item">
-            <span class="bar-label">運動中心・體適能（次）</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="--w:10%;background:#6d4c9a;"></div>
-              <span class="bar-val">30 點（上限 1 小時）</span>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- Poster 4: Apply, Replace, Companion Card, Warnings -->
+    <figure class="poster-card poster-portrait" id="poster-apply">
+      <img src="images/apply-mobile.png" alt="辦卡、補卡與重要提醒：公所或社會處 6 樓申辦、補卡 79 元每月限 1 次、愛心陪伴卡半價、轉借與掛失規定">
+      <figcaption class="poster-hint">👆 點擊放大・辦卡 / 補卡 / 提醒</figcaption>
+    </figure>
 
-      <section class="visual-card" id="simulator" aria-label="每月 1,000 點互動試算器">
-        <h3>🎛️ 互動試算：每月 1,000 點怎麼搭最划算？</h3>
-        <p class="visual-caption">點按「＋／－」搭配你的日常行程，動態圓環會即時計算已用與剩餘點數。</p>
-        <div class="sim-grid">
-          <div style="display:flex;justify-content:center;">
-            <svg width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="每月 1,000 點配置動態圓環圖">
-              <circle cx="88" cy="88" r="66" fill="none" stroke="#ebe5db" stroke-width="20"></circle>
-              <circle id="arc-travel"  class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#6d4c9a" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
-              <circle id="arc-farmers" class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#8a5300" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
-              <circle id="arc-taxi"    class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#1f5f8b" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
-              <circle id="arc-clinic"  class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#8b3a3a" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
-              <circle id="arc-swim"    class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#2c5e4f" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
-              <text id="sim-used-text" x="88" y="83" text-anchor="middle" font-size="25" font-weight="800" fill="#1a1a1a">0</text>
-              <text x="88" y="105" text-anchor="middle" font-size="12.5" font-weight="600" fill="#524f49">/ 1,000 點</text>
-            </svg>
-          </div>
-          <div>
-            <div class="sim-controls">
-              <div class="sim-row">
-                <label><span class="sim-dot" style="background:#6d4c9a;"></span>觀光旅遊（300 點/趟）</label>
-                <div class="sim-stepper">
-                  <button class="sim-btn" type="button" data-key="travel" data-delta="-1" aria-label="減少觀光旅遊">−</button>
-                  <span class="sim-val" id="val-travel">1</span>
-                  <button class="sim-btn" type="button" data-key="travel" data-delta="1" aria-label="增加觀光旅遊">＋</button>
-                </div>
-              </div>
-              <div class="sim-row">
-                <label><span class="sim-dot" style="background:#8a5300;"></span>農漁會（200 點上限）</label>
-                <div class="sim-stepper">
-                  <button class="sim-btn" type="button" data-key="farmers" data-delta="-1" aria-label="減少農漁會">−</button>
-                  <span class="sim-val" id="val-farmers">1</span>
-                  <button class="sim-btn" type="button" data-key="farmers" data-delta="1" aria-label="增加農漁會">＋</button>
-                </div>
-              </div>
-              <div class="sim-row">
-                <label><span class="sim-dot" style="background:#1f5f8b;"></span>計程車（85 點/趟）</label>
-                <div class="sim-stepper">
-                  <button class="sim-btn" type="button" data-key="taxi" data-delta="-1" aria-label="減少計程車">−</button>
-                  <span class="sim-val" id="val-taxi">2</span>
-                  <button class="sim-btn" type="button" data-key="taxi" data-delta="1" aria-label="增加計程車">＋</button>
-                </div>
-              </div>
-              <div class="sim-row">
-                <label><span class="sim-dot" style="background:#8b3a3a;"></span>合約診所（50 點/次）</label>
-                <div class="sim-stepper">
-                  <button class="sim-btn" type="button" data-key="clinic" data-delta="-1" aria-label="減少診所">−</button>
-                  <span class="sim-val" id="val-clinic">2</span>
-                  <button class="sim-btn" type="button" data-key="clinic" data-delta="1" aria-label="增加診所">＋</button>
-                </div>
-              </div>
-              <div class="sim-row">
-                <label><span class="sim-dot" style="background:#2c5e4f;"></span>游泳池（50 點/次）</label>
-                <div class="sim-stepper">
-                  <button class="sim-btn" type="button" data-key="swim" data-delta="-1" aria-label="減少游泳">−</button>
-                  <span class="sim-val" id="val-swim">2</span>
-                  <button class="sim-btn" type="button" data-key="swim" data-delta="1" aria-label="增加游泳">＋</button>
-                </div>
-              </div>
-            </div>
-            <div class="sim-footer">
-              <span id="sim-status">剩餘 <strong>130 點</strong>（可再搭臺鐵 2 趟或運動中心）</span>
-              <button class="sim-reset" id="simReset" type="button">重設範例</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="visual-card" aria-label="刷卡通路判斷流程圖">
-        <h3>🧭 3 秒判斷：我手上的卡能不能在這裡刷？</h3>
-        <p class="visual-caption">由上往下看，一眼分清「悠遊卡版／舊一卡通」與「不適用項目」。</p>
-        <svg viewBox="0 0 360 310" width="100%" style="max-width:420px;display:block;margin:0 auto;" role="img" aria-label="彰化縣長青幸福卡刷卡適用流程圖">
-          <g font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" text-anchor="middle">
-            <!-- Top node -->
-            <rect x="75" y="10" width="210" height="44" rx="12" fill="#2c5e4f"></rect>
-            <text x="180" y="37" font-size="14" font-weight="700" fill="#fffdfa">每月 1,000 點長青幸福卡</text>
-
-            <!-- Connectors down -->
-            <line class="flow-line" x1="120" y1="54" x2="72" y2="96" stroke="#1f5f8b" stroke-width="2.5"></line>
-            <line class="flow-line" x1="180" y1="54" x2="180" y2="96" stroke="#8a5300" stroke-width="2.5"></line>
-            <line class="flow-line" x1="240" y1="54" x2="288" y2="96" stroke="#992b2b" stroke-width="2.5"></line>
-
-            <!-- Left: All cards -->
-            <rect x="8" y="96" width="128" height="72" rx="12" fill="#e7f1f8" stroke="#1f5f8b" stroke-width="1.5"></rect>
-            <text x="72" y="118" font-size="12.5" font-weight="800" fill="#1f5f8b">兩版皆可刷</text>
-            <text x="72" y="138" font-size="11.5" fill="#1a1a1a">公車 / 國道客運</text>
-            <text x="72" y="155" font-size="11.5" fill="#1a1a1a">臺鐵 / 計程車</text>
-
-            <!-- Center: EasyCard only -->
-            <rect x="144" y="96" width="128" height="92" rx="12" fill="#fdf3df" stroke="#8a5300" stroke-width="1.5"></rect>
-            <text x="208" y="118" font-size="12.5" font-weight="800" fill="#8a5300">僅限悠遊卡版</text>
-            <text x="208" y="138" font-size="11.5" fill="#1a1a1a">合約診所（104家）</text>
-            <text x="208" y="155" font-size="11.5" fill="#1a1a1a">簽約旅行社（13家）</text>
-            <text x="208" y="172" font-size="11.5" fill="#1a1a1a">運動中心 / 農漁會</text>
-
-            <!-- Right: Not supported -->
-            <rect x="280" y="96" width="72" height="72" rx="12" fill="#f9ecec" stroke="#992b2b" stroke-width="1.5"></rect>
-            <text x="316" y="118" font-size="12" font-weight="800" fill="#992b2b">不能刷</text>
-            <text x="316" y="138" font-size="11" fill="#5b2020">藥局/醫院</text>
-            <text x="316" y="155" font-size="11" fill="#5b2020">復康巴士</text>
-
-            <!-- Bottom advice -->
-            <line class="flow-line" x1="208" y1="188" x2="208" y2="222" stroke="#2c5e4f" stroke-width="2.5"></line>
-            <rect x="28" y="224" width="304" height="68" rx="12" fill="#e6f0ec" stroke="#2c5e4f" stroke-width="1.5"></rect>
-            <text x="180" y="249" font-size="13" font-weight="800" fill="#2c5e4f">舊版「一卡通」持有者建議</text>
-            <text x="180" y="271" font-size="12" fill="#1a1a1a">請攜帶證件與 79 元換發悠遊卡，解鎖完整 8 大類！</text>
-          </g>
+    <!-- Interactive Animated SVG 1,000-pt Simulator -->
+    <section class="sim-card" id="simulator" aria-label="每月 1,000 點試算">
+      <h2 class="sim-title">🧮 點點看：1,000 點夠用嗎？</h2>
+      <div class="sim-donut-wrap">
+        <svg width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="每月 1,000 點配置動態圓環">
+          <circle cx="88" cy="88" r="66" fill="none" stroke="#ebe5db" stroke-width="22"></circle>
+          <circle id="arc-travel"  class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#6d4c9a" stroke-width="22" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+          <circle id="arc-farmers" class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#8a5300" stroke-width="22" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+          <circle id="arc-taxi"    class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#1f5f8b" stroke-width="22" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+          <circle id="arc-clinic"  class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#8b3a3a" stroke-width="22" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+          <circle id="arc-swim"    class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#2c5e4f" stroke-width="22" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+          <text id="sim-used-text" x="88" y="83" text-anchor="middle" font-size="26" font-weight="800" fill="#1a1a1a">870</text>
+          <text x="88" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#524f49">/ 1,000 點</text>
         </svg>
-      </section>
-
-      <h2 id="benefits">完整 8 大類補助福利</h2>
-
-      <div class="controls" aria-label="篩選與搜尋福利">
-        <div class="filter-group" role="tablist" aria-label="依類別篩選">
-          <button class="filter-btn is-active" type="button" data-filter="all">全部（8）</button>
-          <button class="filter-btn" type="button" data-filter="transport">🚌 交通（4）</button>
-          <button class="filter-btn" type="button" data-filter="medical">🏥 就醫（1）</button>
-          <button class="filter-btn" type="button" data-filter="leisure">🗺️ 旅遊運動（2）</button>
-          <button class="filter-btn" type="button" data-filter="daily">🛒 日常消費（1）</button>
-        </div>
-        <input class="search-input" id="searchInput" type="search" placeholder="搜尋福利（如 公車、游泳、農漁會）" aria-label="搜尋福利">
       </div>
-
-      <section class="cards-list" id="cardsList" aria-label="8 大類福利明細">
-
-        <!-- 1. Bus -->
-        <article class="benefit-card" id="bus" data-cat="transport">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-transport" aria-hidden="true">🚌</span>
-              <h3 class="card-title">市區公車／一般公路客運</h3>
-            </div>
-            <span class="perk-pill pill-transport">全額折抵</span>
+      <div class="sim-controls">
+        <div class="sim-row">
+          <span class="sim-label"><span class="sim-dot" style="background:#6d4c9a;"></span>🗺️ 旅遊 300</span>
+          <div class="sim-stepper">
+            <button class="sim-btn" type="button" data-key="travel" data-delta="-1" aria-label="減少旅遊">−</button>
+            <span class="sim-val" id="val-travel">1</span>
+            <button class="sim-btn" type="button" data-key="travel" data-delta="1" aria-label="增加旅遊">＋</button>
           </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>彰化客運、員林客運、南投客運</strong>：所有路線全額由點數折抵。</li>
-              <li><strong>中鹿客運</strong>：<strong>16 路</strong>（彰化－朝馬）、<strong>9018 路</strong>（臺中－鹿港）全額補助。</li>
-              <li>上下車記得刷卡；當月 1,000 點用完後才改扣自費餘額。</li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919 PDF）</a></div>
-        </article>
-
-        <!-- 2. Highway Bus -->
-        <article class="benefit-card" id="highway" data-cat="transport">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-transport" aria-hidden="true">🛣️</span>
-              <h3 class="card-title">國道客運（現行 6 條）</h3>
-            </div>
-            <span class="perk-pill pill-transport">全額折抵</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>統聯客運（3 條）</strong>：1621（臺中－高雄）、1630（西港－臺北）、1652（芳苑－臺北）。</li>
-              <li><strong>國光客運（3 條）</strong>：1828（彰化－臺北）、1829（員林－臺北）、1830（北斗－臺北）。</li>
-              <li>因屬劃位路線，須提前至<strong>直營場站人工窗口</strong>出示卡片購票折抵。</li>
-            </ul>
-            <div class="tip-box"><strong>停駛提醒：</strong>統聯 <strong>1615</strong>（彰化－臺北，2025/06/06 停駛）與 <strong>1616</strong>（員林－臺北，2025/10/28 停駛）均已停止營運，員林往返臺北請改搭國光 <strong>1829</strong>。</div>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919）</a> · <a href="https://disp.cc/ptt/ChangHua/1f0LurPU" target="_blank" rel="noopener noreferrer">統聯 1616 停駛公告轉載</a></div>
-        </article>
-
-        <!-- 3. TRA -->
-        <article class="benefit-card" id="tra" data-cat="transport">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-transport" aria-hidden="true">🚆</span>
-              <h3 class="card-title">臺鐵車資折抵</h3>
-            </div>
-            <span class="perk-pill pill-transport">每趟最高 45 點</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>自 <strong>2025/11/01</strong> 起，每趟次最高折抵由 30 點調高至 <strong>45 點（元）</strong>。</li>
-              <li><strong>起訖站規定</strong>：至少一站須在彰化縣內 <strong>9 站</strong> — 彰化、花壇、大村、員林、永靖、社頭、田中、二水、源泉（集集線），進出站須刷卡。</li>
-              <li><strong>可搭車種</strong>：區間車、區間快車、自強號、莒光號（對號列車限無座）。</li>
-              <li><strong>不能搭</strong>：太魯閣號、普悠瑪號、3000 型新自強號、觀光列車、團體列車及其他不發售無座票之專屬性列車。</li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁（data_id=25532）</a></div>
-        </article>
-
-        <!-- 4. Taxi -->
-        <article class="benefit-card" id="taxi" data-cat="transport">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-transport" aria-hidden="true">🚕</span>
-              <h3 class="card-title">特約計程車（12 家車隊）</h3>
-            </div>
-            <span class="perk-pill pill-transport">每趟 85 點・日限 4 趟</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>自 <strong>2025/01/01</strong> 開辦，每趟最高折抵 <strong>85 點（元）</strong>，每日最多補助 <strong>4 趟</strong>。</li>
-              <li><strong>使用範圍</strong>：起點或迄點須位於<strong>臺中市、彰化縣、南投縣、雲林縣</strong> 4 縣市轄內。</li>
-              <li><strong>台灣大車隊叫車</strong>：手機直撥 <strong>55688 按 9 再按 5</strong>（或 <code>04-4058888</code> 按 9 再按 5），告知或設定使用長青幸福卡。</li>
-            </ul>
-            <details class="sub-list">
-              <summary>展開全部 12 家簽約車隊與叫車專線（1150213 更新）</summary>
-              <ol>
-                <li>台灣大車隊：55688 按 9 再按 5 / 04-4058888 按 9 再按 5</li>
-                <li>和泰移動服務（yoxi）：04-23360787</li>
-                <li>中彰車隊：55178 轉 9 / 04-4499178 轉 9</li>
-                <li>大都會車隊：55178 轉 9 / 04-4499178 轉 9</li>
-                <li>國通無線車隊：04-23758383 / 0800-058383</li>
-                <li>飛狗無線車隊：04-22878888</li>
-                <li>怡美無線車隊：04-24366666</li>
-                <li>台中衛星車隊：04-22465555 / 0800-499888</li>
-                <li>永隆交通事業有限公司：04-36001122 / 0800-053579</li>
-                <li>干城衛星車隊：049-2222559</li>
-                <li>快捷衛星車隊：0903-886995 / 049-2222559</li>
-                <li>雅客衛星車隊：04-7512277</li>
-              </ol>
-            </details>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443403&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 6：簽約計程車車隊一覽表（1150213 PDF）</a></div>
-        </article>
-
-        <!-- 5. Clinic -->
-        <article class="benefit-card" id="clinic" data-cat="medical">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-medical" aria-hidden="true">🏥</span>
-              <h3 class="card-title">簽約診所就醫折抵（104 家）</h3>
-            </div>
-            <span class="perk-pill pill-medical">每次 50 / 40 點</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>至縣府簽約診所看診，限折抵<strong>健保門診基本部分負擔費用</strong>：一般地區 <strong>50 點</strong>、醫療資源缺乏地區 <strong>40 點</strong>。</li>
-              <li>最新官方合約名冊（<code>1150610</code> 更新）共有 <strong>104 家</strong>診所，掛號時請一併出示<strong>健保卡＋長青幸福卡（悠遊卡版）</strong>。</li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443399&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 2：長青幸福卡合約診所名單（1150610-104家 PDF）</a></div>
-        </article>
-
-        <!-- 6. Travel -->
-        <article class="benefit-card" id="travel" data-cat="leisure">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-leisure" aria-hidden="true">🗺️</span>
-              <h3 class="card-title">縣內觀光旅遊（30 條路線・13 家旅行社）</h3>
-            </div>
-            <span class="perk-pill pill-leisure">每趟折抵 300 點</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>向縣府簽約旅行社報名精選一日遊，每趟可折抵車資及責任保險費 <strong>300 點（元）</strong>（僅限悠遊卡版）。</li>
-              <li><strong>成團門檻</strong>：每團至少 <strong>15 人</strong>，且每車持長青幸福卡人數須達總出團人數 <strong>1/2 以上</strong>（部分景點優惠門檻為 30 人）。</li>
-              <li><strong>景點門票加碼</strong>：
-                <ul>
-                  <li><strong>東勢林場</strong>：持卡入園優惠價 <strong>60 元</strong>（原價 250 元）。</li>
-                  <li><strong>成美文化園</strong>：團體 30 位以上入園費 <strong>150 元（內含 50 元抵用券）</strong>。</li>
-                </ul>
-              </li>
-            </ul>
-            <details class="sub-list">
-              <summary>展開全部 13 家簽約旅行社清單（1150701 更新）</summary>
-              <ol>
-                <li>喬國旅行社有限公司</li>
-                <li>旺泉旅行社有限公司</li>
-                <li>彰化旅行社股份有限公司</li>
-                <li>勝景旅行社股份有限公司</li>
-                <li>鈞瀧旅行社有限公司</li>
-                <li>鄉親國際旅行社有限公司</li>
-                <li>歐冠旅行社有限公司</li>
-                <li>豪榤旅行社有限公司</li>
-                <li>嘉南旅行社有限公司</li>
-                <li>航榮旅行社有限公司</li>
-                <li>走走旅行社有限公司</li>
-                <li>奕崧國際旅行社有限公司</li>
-                <li>萬興旅行社</li>
-              </ol>
-            </details>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443402&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 5：簽約旅行社一覽表（1150701-13家 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=521000&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 4：規劃路線 1150610</a> · <a href="https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=378029" target="_blank" rel="noopener noreferrer">東勢林場 60 元新聞稿</a></div>
-        </article>
-
-        <!-- 7. Sports Centers -->
-        <article class="benefit-card" id="sports" data-cat="leisure">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-leisure" aria-hidden="true">🏊</span>
-              <h3 class="card-title">國民運動中心<span class="new-tag">2026/08 新制</span></h3>
-            </div>
-            <span class="perk-pill pill-leisure">游泳 50・體適能 30</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>自 <strong>115/08/01</strong> 起開辦，免限公益時段，一般開放時段即可刷卡（僅限悠遊卡版）：</li>
-              <li><strong>游泳池</strong>：單次不限時入場，補助 <strong>50 點（元）</strong>。</li>
-              <li><strong>體適能中心（健身房）</strong>：單次（上限 1 小時），補助 <strong>30 點（元）</strong>。</li>
-              <li><strong>適用三館</strong>：彰北國民運動中心、彰南國民運動中心、和美全民運動館。</li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490068&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 7：縣內國民運動中心名單（1150727 PDF）</a></div>
-        </article>
-
-        <!-- 8. Farmers' Associations -->
-        <article class="benefit-card" id="farmers" data-cat="daily">
-          <div class="card-head">
-            <div class="title-wrap">
-              <span class="card-icon icon-daily" aria-hidden="true">🛒</span>
-              <h3 class="card-title">簽約農漁會消費折抵<span class="new-tag">2026/10 新制</span></h3>
-            </div>
-            <span class="perk-pill pill-daily">每月最高 200 點</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>自 <strong>115/10/01</strong> 起開辦，涵蓋全縣 26 鄉鎮市、<strong>27 家農漁會、47 家門市及分部門市</strong>（僅限悠遊卡版）。</li>
-              <li><strong>扣抵方式</strong>：計入每月 1,000 點總額度內，每人每月最高累計折抵 <strong>200 點（元）</strong>，<strong>可分次扣抵</strong>，超出自付。</li>
-              <li><strong>排除品項</strong>：不得折抵<strong>香菸、禮券、儲值商品、金融服務、保險、農藥、化學肥料</strong>及其他經縣府公告不得補助之項目。</li>
-              <li><strong>行動不便代買</strong>：須事前依規定申請「代買證明」，由符合資格家屬代購（不可私下直接借卡）。</li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581535&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9：簽約農漁會公告版 PDF</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581536&file=5&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9-1：代買申請須知 1151021</a></div>
-        </article>
-
-      </section>
-
-      <div class="empty-state" id="emptyState">找不到符合目前分類或關鍵字的福利項目。</div>
-
-      <section class="not-included" aria-label="不包含的常見項目">
-        <h3>這些常見項目「不能」用點數折抵</h3>
-        <ul>
-          <li><strong>一般健保藥局、大型醫院門診</strong>：醫療折抵僅限縣府簽約診所（104 家），不包含藥局或醫院。</li>
-          <li><strong>復康巴士</strong>：屬獨立預約接送與計費制度，無法使用長青幸福卡點數折抵。</li>
-        </ul>
-      </section>
-
-      <h2 id="apply">申辦、補卡與使用注意事項</h2>
-
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>📝 怎麼申辦與領卡？</h3>
-          <ul>
-            <li><strong>公所或線上</strong>：戶籍地鄉鎮市公所，或<a href="https://edesk.chcg.gov.tw/eservice/apply_mode_directions2?itemId=8" target="_blank" rel="noopener noreferrer">數位便民櫃臺</a>線上申辦，實務製卡約 <strong>7–10 工作天</strong>。（註：法規第 7 條文字仍為「核准一個月後」領取。）</li>
-            <li><strong>現場快領</strong>：親至彰化縣政府社會處（彰化市中興路 100 號 6 樓）臨櫃申辦，可當場製卡領卡。</li>
-            <li><strong>應備文件</strong>：身分證正本（或戶口名簿）、印章、近 1 年內 2 吋半身照 2 張（身障者附證明；原住民附身分文件）。</li>
-          </ul>
         </div>
-
-        <div class="info-card">
-          <h3>💳 補卡與匯款資訊</h3>
-          <ul>
-            <li>首次申請免費；遺失、毀損或個人因素補換卡，製卡費 <strong>79 元</strong>，法規明定<strong>每月限補 1 次</strong>。</li>
-            <li>須先向電子票證公司掛失，再至臺銀臨櫃或匯款繳費：</li>
-            <li><strong>銀行</strong>：臺灣銀行彰化分行</li>
-            <li><strong>戶名</strong>：彰化縣政府歲入存款戶</li>
-            <li><strong>帳號</strong>：<code>016-038-094367</code>（備註：長青幸福卡補卡費-姓名）</li>
-          </ul>
+        <div class="sim-row">
+          <span class="sim-label"><span class="sim-dot" style="background:#8a5300;"></span>🛒 農漁會 200</span>
+          <div class="sim-stepper">
+            <button class="sim-btn" type="button" data-key="farmers" data-delta="-1" aria-label="減少農漁會">−</button>
+            <span class="sim-val" id="val-farmers">1</span>
+            <button class="sim-btn" type="button" data-key="farmers" data-delta="1" aria-label="增加農漁會">＋</button>
+          </div>
         </div>
-
-        <div class="info-card">
-          <h3>🤝 愛心陪伴卡</h3>
-          <ul>
-            <li>身障證明背面註記「必要陪伴者優惠措施」者可申請。</li>
-            <li><strong>無社福點數</strong>、<strong>不能單獨使用</strong>，須緊接愛心卡本人刷卡搭乘大眾運輸，方可享有<strong>半價優惠</strong>。</li>
-          </ul>
+        <div class="sim-row">
+          <span class="sim-label"><span class="sim-dot" style="background:#1f5f8b;"></span>🚕 計程車 85</span>
+          <div class="sim-stepper">
+            <button class="sim-btn" type="button" data-key="taxi" data-delta="-1" aria-label="減少計程車">−</button>
+            <span class="sim-val" id="val-taxi">2</span>
+            <button class="sim-btn" type="button" data-key="taxi" data-delta="1" aria-label="增加計程車">＋</button>
+          </div>
         </div>
-
-        <div class="info-card">
-          <h3>⚠️ 重要違規與收回規定</h3>
-          <ul>
-            <li><strong>轉借他人</strong>：第 1 次查獲停補助<strong>半年</strong>；第 2 次收回卡片且<strong>不得再申請</strong>。</li>
-            <li><strong>遺失未掛失遭冒用</strong>：未於 <strong>10 日內</strong>掛失遭冒用，停補助<strong>半年</strong>。</li>
-            <li><strong>通知未領卡</strong>：第一次通知領卡日起<strong>半年內</strong>通知 <strong>2 次</strong>未領，由縣府收回。</li>
-          </ul>
+        <div class="sim-row">
+          <span class="sim-label"><span class="sim-dot" style="background:#8b3a3a;"></span>🏥 診所 50</span>
+          <div class="sim-stepper">
+            <button class="sim-btn" type="button" data-key="clinic" data-delta="-1" aria-label="減少診所">−</button>
+            <span class="sim-val" id="val-clinic">2</span>
+            <button class="sim-btn" type="button" data-key="clinic" data-delta="1" aria-label="增加診所">＋</button>
+          </div>
+        </div>
+        <div class="sim-row">
+          <span class="sim-label"><span class="sim-dot" style="background:#2c5e4f;"></span>🏊 游泳 50</span>
+          <div class="sim-stepper">
+            <button class="sim-btn" type="button" data-key="swim" data-delta="-1" aria-label="減少游泳">−</button>
+            <span class="sim-val" id="val-swim">2</span>
+            <button class="sim-btn" type="button" data-key="swim" data-delta="1" aria-label="增加游泳">＋</button>
+          </div>
         </div>
       </div>
+      <div class="sim-bottom">
+        <span id="sim-status">剩餘 <strong>130 點</strong></span>
+        <button class="sim-reset" id="simReset" type="button">重設</button>
+      </div>
+    </section>
 
-      <details class="sub-list" id="sources" style="margin-top:26px;">
-        <summary>展開全部官方一次來源與附件 PDF 清單</summary>
-        <ul>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處長青幸福卡服務說明頁（data_id=25532）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">社會處擴充功能總覽與 Q&amp;A（data_id=25908）</a></li>
-          <li><a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">《彰化縣老人及身心障礙者長青幸福卡乘車及各項補助辦法》全文（FL048617）</a></li>
-          <li><a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContentSource.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">法規沿革（115/08/11 修正更名）</a></li>
-          <li><a href="https://edesk.chcg.gov.tw/eservice/apply_mode_directions2?itemId=8" target="_blank" rel="noopener noreferrer">數位便民櫃臺線上申辦頁（itemId=8）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919 更新）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443399&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 2：合約診所名單（1150610-104家）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=521000&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 4：縣內觀光旅遊規劃路線（1150610）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443402&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 5：簽約旅行社一覽表（1150701-13家）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443403&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 6：簽約計程車車隊一覽表（1150213）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490068&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 7：縣內國民運動中心名單（1150727）</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490069&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 8：臺銀繳款電子三聯單</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=560699&file=2&type=2&did=25532" target="_blank" rel="noopener noreferrer">補換發繳款書</a></li>
-          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581535&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9：簽約農漁會公告版</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581536&file=5&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9-1：代買須知 1151021</a></li>
-          <li><a href="https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=378029" target="_blank" rel="noopener noreferrer">東勢林場入園 60 元官方新聞稿</a> · <a href="https://www.chcg.gov.tw/TSO/hemei/04bulletin/bulletin02_con.aspx?bull_id=429592" target="_blank" rel="noopener noreferrer">和美鎮公所轉載農漁會公告</a></li>
-        </ul>
-      </details>
-
-      <footer>
-        資料基準日：2027/01/01 · 內容均依彰化縣政府社會處與主管法規系統公開資料整理，實際補助與名冊請以官方最新公告為準。
-      </footer>
-    </div>
+    <!-- Discreet collapsed links for family members -->
+    <details class="family-sources">
+      <summary>📂 給家人查證：官方公告與 PDF 清單（2027/01/01）</summary>
+      <ul>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁（data_id=25532）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">擴充功能總覽與 Q&amp;A（data_id=25908）</a></li>
+        <li><a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">法規全文（FL048617・115/08/11 修正）</a></li>
+        <li><a href="https://edesk.chcg.gov.tw/eservice/apply_mode_directions2?itemId=8" target="_blank" rel="noopener noreferrer">數位便民櫃臺線上申辦（itemId=8）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：公車路線彙整（1140919）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443399&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 2：合約診所名單（1150610-104家）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=521000&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 4：觀光旅遊路線（1150610）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443402&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 5：簽約旅行社（1150701-13家）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443403&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 6：特約計程車隊（1150213-12家）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490068&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 7：國民運動中心（1150727）</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490069&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 8：臺銀繳款電子三聯單</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=560699&file=2&type=2&did=25532" target="_blank" rel="noopener noreferrer">補換發繳款書</a></li>
+        <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581535&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9：簽約農漁會公告版</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581536&file=5&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9-1：代買須知 1151021</a></li>
+        <li><a href="https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=378029" target="_blank" rel="noopener noreferrer">東勢林場入園 60 元新聞稿</a> · <a href="https://www.chcg.gov.tw/TSO/hemei/04bulletin/bulletin02_con.aspx?bull_id=429592" target="_blank" rel="noopener noreferrer">和美鎮公所轉載農漁會公告</a></li>
+      </ul>
+    </details>
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視資訊圖">
-    <span class="lightbox-hint">點擊或按 Esc 關閉</span>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視圖片">
+    <span class="lightbox-hint">點一下關閉</span>
     <img src="" alt="">
   </div>
 
   <script>
-    // Lightbox click-to-enlarge (uses currentSrc for 16:9 desktop vs 9:16 mobile)
+    // Lightbox for all posters
     (function () {
       var lightbox = document.getElementById("lightbox");
       var lightboxImg = lightbox.querySelector("img");
-      function openLightbox(img) {
+      function open(img) {
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt;
         lightbox.classList.add("is-open");
       }
-      function closeLightbox() {
+      function close() {
         lightbox.classList.remove("is-open");
         lightboxImg.src = "";
       }
-      document.querySelectorAll("figure.summary-figure img").forEach(function (img) {
-        img.addEventListener("click", function () { openLightbox(img); });
+      document.querySelectorAll("figure.poster-card img").forEach(function (img) {
+        img.addEventListener("click", function () { open(img); });
       });
-      lightbox.addEventListener("click", closeLightbox);
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
-    })();
-
-    (function () {
-      var buttons = document.querySelectorAll(".filter-btn");
-      var cards = document.querySelectorAll(".benefit-card");
-      var searchInput = document.getElementById("searchInput");
-      var emptyState = document.getElementById("emptyState");
-      var currentFilter = "all";
-
-      function applyFilters() {
-        var q = searchInput.value.trim().toLowerCase();
-        var visible = 0;
-
-        cards.forEach(function (card) {
-          var cat = card.getAttribute("data-cat");
-          var matchCat = currentFilter === "all" || cat === currentFilter;
-          var matchText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-
-          if (matchCat && matchText) {
-            card.classList.remove("is-hidden");
-            visible += 1;
-          } else {
-            card.classList.add("is-hidden");
-          }
-        });
-
-        emptyState.style.display = visible === 0 ? "block" : "none";
-      }
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          buttons.forEach(function (b) { b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          currentFilter = btn.getAttribute("data-filter");
-          applyFilters();
-        });
-      });
-
-      searchInput.addEventListener("input", applyFilters);
+      lightbox.addEventListener("click", close);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     })();
 
     // Monthly 1,000-point animated SVG donut simulator
     (function () {
-      var C = 2 * Math.PI * 66; // 414.69
+      var C = 2 * Math.PI * 66;
       var LIMIT = 1000;
       var defs = [
         { key: "travel",  pts: 300, max: 3 },
@@ -1334,8 +472,8 @@
           total += pts;
           document.getElementById("val-" + d.key).textContent = String(val);
 
-          var clampedPts = Math.min(pts, Math.max(0, LIMIT - (total - pts)));
-          var seg = (clampedPts / LIMIT) * C;
+          var clamped = Math.min(pts, Math.max(0, LIMIT - (total - pts)));
+          var seg = (clamped / LIMIT) * C;
           var arc = document.getElementById("arc-" + d.key);
           arc.setAttribute("stroke-dasharray", seg.toFixed(2) + " " + C.toFixed(2));
           arc.setAttribute("stroke-dashoffset", (-offset).toFixed(2));
@@ -1345,11 +483,10 @@
         usedText.textContent = total.toLocaleString("zh-TW");
         if (total <= LIMIT) {
           usedText.setAttribute("fill", "#1a1a1a");
-          var remain = LIMIT - total;
-          statusEl.innerHTML = "剩餘 <strong>" + remain + " 點</strong>（月底未用完歸零，不跨月累計）";
+          statusEl.innerHTML = "剩餘 <strong>" + (LIMIT - total) + " 點</strong>";
         } else {
           usedText.setAttribute("fill", "#992b2b");
-          statusEl.innerHTML = "超過上限 <strong style=\"color:#992b2b;\">" + (total - LIMIT) + " 點</strong>（超出部分需自費）";
+          statusEl.innerHTML = "超過 <strong style=\"color:#992b2b;\">" + (total - LIMIT) + " 點</strong>";
         }
       }
 
@@ -1358,10 +495,7 @@
           var key = btn.getAttribute("data-key");
           var delta = parseInt(btn.getAttribute("data-delta"), 10);
           var def = defs.find(function (d) { return d.key === key; });
-          var next = state[key] + delta;
-          if (next < 0) next = 0;
-          if (next > def.max) next = def.max;
-          state[key] = next;
+          state[key] = Math.max(0, Math.min(def.max, state[key] + delta));
           render();
         });
       });
