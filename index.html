@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>彰化縣長青幸福卡 12 項聲明事實查核報告（截至 2027/01/01）</title>
-  <meta name="description" content="針對彰化縣長青幸福卡 12 項常見聲明進行官方一次來源事實查核，涵蓋每月 1,000 點、農漁會 200 點、悠遊卡與一卡通、國道客運、臺鐵 45 點、特約計程車 12 家、合約診所、觀光旅遊 13 家旅行社、國民運動中心、補卡規定、違規罰則與愛心陪伴卡。">
+  <title>彰化縣長青幸福卡福利全攻略（8 大補助項目・2027 最新版）</title>
+  <meta name="description" content="一次看懂彰化縣長青幸福卡每月 1,000 點能用在哪裡：公車客運、國道客運 6 條、臺鐵 45 點、特約計程車 85 點、104 家合約診所、觀光旅遊 300 點、國民運動中心、農漁會 200 點，附最新官方連結與申辦補卡教學。">
   <style>
     :root {
       --bg: #f9f7f4;
@@ -15,26 +15,21 @@
       --border: #e2dbd0;
       --accent: #2c5e4f;
       --accent-soft: #e6f0ec;
-      --ok: #1f6b45;
-      --ok-bg: #e7f4ec;
-      --ok-border: #b8dfc6;
-      --warn: #8a5300;
-      --warn-bg: #fdf3df;
+      --transport: #1f5f8b;
+      --transport-bg: #e7f1f8;
+      --medical: #8b3a3a;
+      --medical-bg: #f9ecec;
+      --leisure: #6d4c9a;
+      --leisure-bg: #f1ebf8;
+      --daily: #8a5300;
+      --daily-bg: #fdf3df;
       --warn-border: #f0d399;
-      --bad: #992b2b;
-      --bad-bg: #fceaea;
       --shadow: 0 4px 18px rgba(26, 26, 26, 0.05);
       --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
@@ -52,10 +47,7 @@
       text-underline-offset: 3px;
       word-break: break-word;
     }
-
-    a:hover {
-      opacity: 0.8;
-    }
+    a:hover { opacity: 0.8; }
 
     /* Sticky Nav */
     .sticky-nav {
@@ -80,13 +72,10 @@
       scrollbar-width: none;
       white-space: nowrap;
     }
-
-    .sticky-nav-inner::-webkit-scrollbar {
-      display: none;
-    }
+    .sticky-nav-inner::-webkit-scrollbar { display: none; }
 
     .nav-brand {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       color: var(--text);
       text-decoration: none;
@@ -104,20 +93,18 @@
       flex-shrink: 0;
       transition: background 0.15s ease, color 0.15s ease;
     }
-
     .nav-link:hover {
       background: var(--surface-muted);
       color: var(--text);
       opacity: 1;
     }
 
-    /* Layout Container */
+    /* Container */
     .page-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 18px 64px;
+      padding: 26px 18px 64px;
     }
-
     .content-col {
       max-width: 760px;
       margin: 0 auto;
@@ -125,43 +112,41 @@
 
     /* Hero */
     header.hero {
-      padding: 18px 0 24px;
+      padding: 16px 0 24px;
       border-bottom: 1px solid var(--border);
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
-      line-height: 1.25;
+      font-size: clamp(1.9rem, 4.4vw, 2.8rem);
+      line-height: 1.24;
       font-weight: 800;
       text-wrap: balance;
-      color: var(--text);
     }
 
     h2 {
       margin: 34px 0 14px;
-      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+      font-size: clamp(1.32rem, 2.5vw, 1.65rem);
       line-height: 1.32;
-      font-weight: 700;
+      font-weight: 800;
       text-wrap: balance;
-      color: var(--text);
     }
 
     .hero-lead {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 16.5px;
       color: var(--text-secondary);
     }
@@ -169,102 +154,77 @@
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
+      gap: 8px 18px;
       font-size: 13.5px;
       color: var(--text-secondary);
     }
 
-    /* Summary Card & Inline SVG */
-    .summary-panel {
-      margin-top: 26px;
+    /* Highlights Strip */
+    .quick-stats {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .quick-stat {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .donut-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .donut-arc {
-      transition: stroke-dashoffset 0.8s ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .donut-arc {
-        transition: none;
-      }
-      html {
-        scroll-behavior: auto;
-      }
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      background: var(--surface-muted);
-      border-radius: 10px;
-      padding: 12px 10px;
+      padding: 16px 12px;
       text-align: center;
+      box-shadow: var(--shadow);
     }
 
-    .stat-box.ok {
-      background: var(--ok-bg);
-      color: var(--ok);
-    }
-
-    .stat-box.warn {
-      background: var(--warn-bg);
-      color: var(--warn);
-    }
-
-    .stat-num {
+    .quick-stat strong {
       display: block;
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1.15;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--accent);
     }
 
-    .stat-label {
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .summary-note {
-      margin: 0;
-      font-size: 14px;
+    .quick-stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
       color: var(--text-secondary);
     }
 
-    /* Quick Filter Bar */
+    /* Intro Box */
+    .intro-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .intro-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .intro-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .intro-box li {
+      margin-bottom: 5px;
+    }
+
+    /* Filter Bar */
     .controls {
-      margin: 22px 0 18px;
+      margin: 18px 0 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-
     .filter-group {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
     .filter-btn {
       appearance: none;
       border: 1px solid var(--border);
@@ -278,12 +238,10 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
     .filter-btn:hover {
       border-color: var(--accent);
       color: var(--text);
     }
-
     .filter-btn.is-active {
       background: var(--accent);
       border-color: var(--accent);
@@ -292,7 +250,7 @@
 
     .search-input {
       flex: 1 1 200px;
-      max-width: 280px;
+      max-width: 260px;
       padding: 8px 14px;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -301,20 +259,19 @@
       font-family: inherit;
       font-size: 14px;
     }
-
     .search-input:focus {
       outline: 2px solid var(--accent-soft);
       border-color: var(--accent);
     }
 
-    /* Claim Cards */
+    /* Benefit Cards */
     .cards-list {
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .claim-card {
+    .benefit-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -322,18 +279,12 @@
       box-shadow: var(--shadow);
       scroll-margin-top: 74px;
     }
+    .benefit-card.is-hidden { display: none; }
 
-    .claim-card[data-status="ok"] {
-      border-left: 5px solid var(--ok);
-    }
-
-    .claim-card[data-status="warn"] {
-      border-left: 5px solid var(--warn);
-    }
-
-    .claim-card.is-hidden {
-      display: none;
-    }
+    .benefit-card[data-cat="transport"] { border-left: 5px solid var(--transport); }
+    .benefit-card[data-cat="medical"]   { border-left: 5px solid var(--medical); }
+    .benefit-card[data-cat="leisure"]   { border-left: 5px solid var(--leisure); }
+    .benefit-card[data-cat="daily"]     { border-left: 5px solid var(--daily); }
 
     .card-head {
       display: flex;
@@ -346,104 +297,76 @@
 
     .card-title {
       margin: 0;
-      font-size: 1.08rem;
-      line-height: 1.4;
-      font-weight: 700;
-      color: var(--text);
-      flex: 1 1 260px;
+      font-size: 1.12rem;
+      line-height: 1.38;
+      font-weight: 800;
+      flex: 1 1 220px;
     }
 
-    .card-num {
-      display: inline-block;
-      min-width: 26px;
-      height: 26px;
-      line-height: 26px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 8px;
-      background: var(--surface-muted);
-      color: var(--text);
-      margin-right: 6px;
-      vertical-align: 1px;
-    }
-
-    .badge {
+    .perk-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       flex-shrink: 0;
       white-space: nowrap;
     }
-
-    .badge-ok {
-      background: var(--ok-bg);
-      color: var(--ok);
-      border: 1px solid var(--ok-border);
-    }
-
-    .badge-warn {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border: 1px solid var(--warn-border);
-    }
+    .pill-transport { background: var(--transport-bg); color: var(--transport); }
+    .pill-medical   { background: var(--medical-bg); color: var(--medical); }
+    .pill-leisure   { background: var(--leisure-bg); color: var(--leisure); }
+    .pill-daily     { background: var(--daily-bg); color: var(--daily); }
 
     .card-body ul {
-      margin: 8px 0 12px;
+      margin: 8px 0 10px;
       padding-left: 20px;
     }
-
     .card-body li {
       margin-bottom: 6px;
     }
-
     .card-body p {
       margin: 8px 0;
     }
 
-    .highlight-note {
-      background: var(--warn-bg);
+    .tip-box {
+      background: var(--daily-bg);
       border: 1px solid var(--warn-border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 14.5px;
-      margin: 10px 0 12px;
+      font-size: 14px;
+      margin: 10px 0;
       color: #5c3700;
     }
 
-    .ok-note {
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14.5px;
-      margin: 10px 0 12px;
-      color: #164f33;
+    .new-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #2c5e4f;
+      color: #fffdfa;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+      vertical-align: 1px;
     }
 
     details.sub-list {
-      margin: 10px 0 12px;
+      margin: 10px 0 6px;
       background: var(--surface-muted);
       border-radius: 10px;
       padding: 10px 14px;
       font-size: 14.5px;
     }
-
     details.sub-list summary {
       cursor: pointer;
       font-weight: 700;
       color: var(--text);
     }
-
-    details.sub-list ol {
+    details.sub-list ol, details.sub-list ul {
       margin: 8px 0 2px;
       padding-left: 22px;
     }
-
     details.sub-list li {
       margin-bottom: 4px;
     }
@@ -452,7 +375,7 @@
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       line-height: 1.55;
     }
@@ -460,39 +383,81 @@
     .empty-state {
       display: none;
       text-align: center;
-      padding: 36px 18px;
+      padding: 32px 18px;
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
       color: var(--text-secondary);
     }
 
-    /* Callout Section */
-    .callout-panel {
-      margin-top: 28px;
+    /* SVG Bar Chart */
+    .visual-card {
+      margin-top: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
     }
-
-    .callout-panel h3 {
-      margin: 0 0 10px;
+    .visual-card h3 {
+      margin: 0 0 6px;
       font-size: 1.05rem;
     }
+    .visual-caption {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
 
-    .callout-panel ul {
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 74px;
+    }
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+    }
+    .info-card li {
+      margin-bottom: 5px;
+    }
+
+    .not-included {
+      margin-top: 18px;
+      background: var(--medical-bg);
+      border: 1px solid #e6c6c6;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      color: #5b2020;
+    }
+    .not-included h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .not-included ul {
       margin: 0;
       padding-left: 20px;
+      font-size: 14.5px;
     }
-
-    .callout-panel li {
-      margin-bottom: 8px;
-    }
+    .not-included li { margin-bottom: 5px; }
 
     footer {
-      margin-top: 40px;
+      margin-top: 38px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       font-size: 13px;
@@ -501,204 +466,190 @@
     }
 
     @media (max-width: 640px) {
-      .summary-panel {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .controls {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .search-input {
-        max-width: none;
-      }
-
-      .claim-card {
-        padding: 16px;
-      }
-
-      .card-title {
-        font-size: 1.02rem;
-      }
+      .quick-stats { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .controls { flex-direction: column; align-items: stretch; }
+      .search-input { max-width: none; }
+      .benefit-card { padding: 16px; }
     }
   </style>
 </head>
 <body>
   <nav class="sticky-nav" aria-label="章節導覽">
     <div class="sticky-nav-inner">
-      <a class="nav-brand" href="#top">長青幸福卡查核</a>
-      <a class="nav-link" href="#summary">總覽</a>
-      <a class="nav-link" href="#item-1">1.點數</a>
-      <a class="nav-link" href="#item-2">2.農漁會</a>
-      <a class="nav-link" href="#item-3">3.一卡通</a>
-      <a class="nav-link" href="#item-4">4.國道客運</a>
-      <a class="nav-link" href="#item-5">5.臺鐵</a>
-      <a class="nav-link" href="#item-6">6.計程車</a>
-      <a class="nav-link" href="#item-7">7.診所</a>
-      <a class="nav-link" href="#item-8">8.旅遊</a>
-      <a class="nav-link" href="#item-9">9.運動中心</a>
-      <a class="nav-link" href="#item-10">10.補卡</a>
-      <a class="nav-link" href="#item-11">11.罰則</a>
-      <a class="nav-link" href="#item-12">12.陪伴卡</a>
-      <a class="nav-link" href="#caveats">待複核</a>
+      <a class="nav-brand" href="#top">彰化長青幸福卡</a>
+      <a class="nav-link" href="#benefits">8 大福利</a>
+      <a class="nav-link" href="#bus">公車客運</a>
+      <a class="nav-link" href="#highway">國道客運</a>
+      <a class="nav-link" href="#tra">臺鐵</a>
+      <a class="nav-link" href="#taxi">計程車</a>
+      <a class="nav-link" href="#clinic">合約診所</a>
+      <a class="nav-link" href="#travel">觀光旅遊</a>
+      <a class="nav-link" href="#sports">運動中心</a>
+      <a class="nav-link" href="#farmers">農漁會</a>
+      <a class="nav-link" href="#apply">申辦與規定</a>
+      <a class="nav-link" href="#sources">官方來源</a>
     </div>
   </nav>
 
   <main class="page-wrap" id="top">
     <div class="content-col">
       <header class="hero">
-        <div class="eyebrow">官方一次來源事實查核</div>
-        <h1>彰化縣長青幸福卡 12 項聲明查核報告</h1>
-        <p class="hero-lead">依彰化縣政府社會處、主管法規查詢系統與數位便民櫃臺公開資料，逐條核對常見說法與現行規定（含 115 年 8 月修法、運動中心、農漁會新制與國道客運停駛異動）。</p>
+        <div class="eyebrow">2027 最新整理・附官方原文連結</div>
+        <h1>彰化縣長青幸福卡有哪些福利？</h1>
+        <p class="hero-lead">一張卡每月自動匯入 <strong>1,000 點</strong>（1 點＝1 元），從搭公車、火車、計程車，到看診、運動、旅遊跟農漁會買菜都能折抵。這頁幫你一次整理好 8 大類補助與使用眉角。</p>
         <div class="meta-row">
-          <span>📅 查核基準日：2027/01/01（民國 116 年 1 月 1 日）</span>
-          <span>🏛️ 主要來源：<code>chcg.gov.tw</code>、<code>social.chcg.gov.tw</code>、<code>lawsearch.chcg.gov.tw</code></span>
+          <span>📅 資料基準日：2027/01/01（民國 116 年 1 月 1 日）</span>
+          <span>🏛️ 依據：彰化縣政府社會處公開公告與附件</span>
         </div>
       </header>
 
-      <section class="summary-panel" id="summary" aria-label="查核結果統計">
-        <div class="donut-wrap">
-          <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="12 項聲明中有 10 項已證實，2 項部分正確或有落差">
-            <circle cx="80" cy="80" r="60" fill="none" stroke="#e2dbd0" stroke-width="18"></circle>
-            <!-- 10/12 = 83.33% of circumference (2 * pi * 60 = 376.99 -> 314.16) -->
-            <circle class="donut-arc" cx="80" cy="80" r="60" fill="none" stroke="#1f6b45" stroke-width="18"
-              stroke-dasharray="314.16 376.99" transform="rotate(-90 80 80)" stroke-linecap="butt"></circle>
-            <!-- 2/12 = 16.67% of circumference (62.83) -->
-            <circle class="donut-arc" cx="80" cy="80" r="60" fill="none" stroke="#c77d00" stroke-width="18"
-              stroke-dasharray="62.83 376.99" stroke-dashoffset="-314.16" transform="rotate(-90 80 80)" stroke-linecap="butt"></circle>
-            <text x="80" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#1a1a1a">10 / 12</text>
-            <text x="80" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#524f49">已證實</text>
-          </svg>
+      <section class="quick-stats" aria-label="重點數字">
+        <div class="quick-stat">
+          <strong>1,000 點</strong>
+          <span>每月免費額度（不累計）</span>
         </div>
-        <div>
-          <div class="stat-grid">
-            <div class="stat-box ok">
-              <span class="stat-num">10</span>
-              <span class="stat-label">✅ 已證實</span>
-            </div>
-            <div class="stat-box warn">
-              <span class="stat-num">2</span>
-              <span class="stat-label">⚠️ 部分正確／有落差</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-num">12</span>
-              <span class="stat-label">總查核項數</span>
-            </div>
-          </div>
-          <p class="summary-note">已直接向彰化縣政府社會處抓取所有官方一次來源附件與直連網址！<strong>第 7 項</strong>確認官方最新附件 2 檔名為 <code>1150610-104家</code>（<strong>✅ 已證實</strong>）。目前僅餘第 4 項（舊附件 1140919 仍殘留已停駛之 1616）與第 8 項（東勢林場 60 元與成美文化園 150 元抵用券混淆）標註為有落差。</p>
+        <div class="quick-stat">
+          <strong>8 大類</strong>
+          <span>交通、就醫、旅遊、運動、消費</span>
+        </div>
+        <div class="quick-stat">
+          <strong>悠遊卡</strong>
+          <span>2025 年起統一合作票證</span>
         </div>
       </section>
 
-      <div class="controls" aria-label="篩選與搜尋">
-        <div class="filter-group" role="tablist" aria-label="依判定結果篩選">
-          <button class="filter-btn is-active" type="button" data-filter="all">全部（12）</button>
-          <button class="filter-btn" type="button" data-filter="ok">✅ 已證實（10）</button>
-          <button class="filter-btn" type="button" data-filter="warn">⚠️ 有落差（2）</button>
+      <section class="intro-box" aria-label="申請資格與票證提醒">
+        <h3>誰可以辦？辦之前先看這 3 件事</h3>
+        <ul>
+          <li><strong>申請資格</strong>：設籍彰化縣，且符合以下任一條件 — <strong>年滿 65 歲長者</strong>、<strong>領有身心障礙證明者</strong>（核發愛心卡）、<strong>年滿 55 歲以上原住民</strong>。</li>
+          <li><strong>點數規則</strong>：每月配發 <strong>1,000 點</strong>（1 點＝新臺幣 1 元），當月沒用完<strong>不跨月累計</strong>；截至 2027/01/01 尚無點數調整新制。</li>
+          <li><strong>舊「一卡通」提醒</strong>：縣府自 <strong>114 年（2025 年）起</strong> 僅與<strong>悠遊卡</strong>合作。舊版一卡通仍可搭車，但 <strong>114/07/01 起</strong> 無法用於診所、旅行社，且不支援運動中心與農漁會扣點，建議換發悠遊卡。</li>
+        </ul>
+      </section>
+
+      <section class="visual-card" aria-label="單次與每月補助額度比較圖">
+        <h3>一張圖看懂：各項目最高能抵多少點？</h3>
+        <p class="visual-caption">所有項目共用每月 1,000 點總額度（超出金額以自費錢包或現金支付）。</p>
+        <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="各項福利最高折抵點數長條圖：觀光旅遊300點、農漁會每月200點、計程車85點、診所50點、運動中心游泳50點、臺鐵45點、運動中心體適能30點">
+          <g font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#1a1a1a">
+            <!-- Travel 300 -->
+            <text x="0" y="28" font-weight="600">觀光旅遊（每趟）</text>
+            <rect x="175" y="14" width="420" height="20" rx="6" fill="#6d4c9a"></rect>
+            <text x="604" y="29" font-weight="700" fill="#6d4c9a">300 點</text>
+
+            <!-- Farmers 200 -->
+            <text x="0" y="64" font-weight="600">農漁會（每月上限）</text>
+            <rect x="175" y="50" width="280" height="20" rx="6" fill="#8a5300"></rect>
+            <text x="464" y="65" font-weight="700" fill="#8a5300">200 點</text>
+
+            <!-- Taxi 85 -->
+            <text x="0" y="100" font-weight="600">特約計程車（每趟）</text>
+            <rect x="175" y="86" width="119" height="20" rx="6" fill="#1f5f8b"></rect>
+            <text x="303" y="101" font-weight="700" fill="#1f5f8b">85 點 × 4 趟/日</text>
+
+            <!-- Clinic 50 -->
+            <text x="0" y="136" font-weight="600">合約診所（每次）</text>
+            <rect x="175" y="122" width="70" height="20" rx="6" fill="#8b3a3a"></rect>
+            <text x="254" y="137" font-weight="700" fill="#8b3a3a">50 點（偏鄉 40 點）</text>
+
+            <!-- Swim 50 -->
+            <text x="0" y="172" font-weight="600">運動中心・游泳（次）</text>
+            <rect x="175" y="158" width="70" height="20" rx="6" fill="#6d4c9a"></rect>
+            <text x="254" y="173" font-weight="700" fill="#6d4c9a">50 點（不限時）</text>
+
+            <!-- TRA 45 -->
+            <text x="0" y="208" font-weight="600">臺鐵（每趟）</text>
+            <rect x="175" y="194" width="63" height="20" rx="6" fill="#1f5f8b"></rect>
+            <text x="247" y="209" font-weight="700" fill="#1f5f8b">45 點（縣內 9 站）</text>
+
+            <!-- Gym 30 -->
+            <text x="0" y="244" font-weight="600">運動中心・體適能（次）</text>
+            <rect x="175" y="230" width="42" height="20" rx="6" fill="#6d4c9a"></rect>
+            <text x="226" y="245" font-weight="700" fill="#6d4c9a">30 點（上限 1 小時）</text>
+          </g>
+        </svg>
+      </section>
+
+      <h2 id="benefits">完整 8 大類補助福利</h2>
+
+      <div class="controls" aria-label="篩選與搜尋福利">
+        <div class="filter-group" role="tablist" aria-label="依類別篩選">
+          <button class="filter-btn is-active" type="button" data-filter="all">全部（8）</button>
+          <button class="filter-btn" type="button" data-filter="transport">🚌 交通（4）</button>
+          <button class="filter-btn" type="button" data-filter="medical">🏥 就醫（1）</button>
+          <button class="filter-btn" type="button" data-filter="leisure">🗺️ 旅遊運動（2）</button>
+          <button class="filter-btn" type="button" data-filter="daily">🛒 日常消費（1）</button>
         </div>
-        <input class="search-input" id="searchInput" type="search" placeholder="搜尋關鍵字（如 1616、55688、東勢林場）" aria-label="搜尋查核項目">
+        <input class="search-input" id="searchInput" type="search" placeholder="搜尋福利（如 公車、游泳、農漁會）" aria-label="搜尋福利">
       </div>
 
-      <section class="cards-list" id="cardsList" aria-label="逐條查核明細">
+      <section class="cards-list" id="cardsList" aria-label="8 大類福利明細">
 
-        <!-- Item 1 -->
-        <article class="claim-card" id="item-1" data-status="ok">
+        <!-- 1. Bus -->
+        <article class="benefit-card" id="bus" data-cat="transport">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">1</span>每月 1,000 點不跨月累計且 2027/01 尚無新制</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
+            <h3 class="card-title">🚌 市區公車／一般公路客運</h3>
+            <span class="perk-pill pill-transport">全額折抵</span>
           </div>
           <div class="card-body">
             <ul>
-              <li>每人每月配發 <strong>1,000 點</strong>（1 點＝1 元）社福點數，每月自動重新起算、<strong>不跨月累計</strong>。</li>
-              <li>截至 2027/01/01，查無「2027/01（116/01）點數調整或新補助項目」之官方公告；最新已上路之擴充項目為 2026/08/01（國民運動中心）與 2026/10/01（農漁會消費折抵）。</li>
+              <li><strong>彰化客運、員林客運、南投客運</strong>：所有路線全額由點數折抵。</li>
+              <li><strong>中鹿客運</strong>：<strong>16 路</strong>（彰化－朝馬）、<strong>9018 路</strong>（臺中－鹿港）全額補助。</li>
+              <li>上下車記得刷卡；當月 1,000 點用完後才改扣自費餘額。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁（data_id=25532）</a> · <a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">社會處擴充功能總覽（data_id=25908）</a></div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919 PDF）</a></div>
         </article>
 
-        <!-- Item 2 -->
-        <article class="claim-card" id="item-2" data-status="ok">
+        <!-- 2. Highway Bus -->
+        <article class="benefit-card" id="highway" data-cat="transport">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">2</span>農漁會 200 點、27 家 47 門市、分次扣抵與排除品項</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
+            <h3 class="card-title">🛣️ 國道客運（現行 6 條）</h3>
+            <span class="perk-pill pill-transport">全額折抵</span>
           </div>
           <div class="card-body">
             <ul>
-              <li><strong>開辦日期</strong>：<strong>115 年（2026 年）10 月 1 日</strong>起。（註：部分第三方摘要誤載為 114 年，經交叉核對縣府公告確認為 115/10/01。）</li>
-              <li><strong>計入 1,000 點內</strong>：是，運用每月 1,000 點社福點數折抵，每人每月最高累計 <strong>200 點</strong>，超出部分自付。</li>
-              <li><strong>參與家數</strong>：涵蓋全縣 26 鄉鎮市、<strong>27 家農漁會</strong>（含彰化區漁會及各鄉鎮市農會）、共 <strong>47 家門市及分部門市</strong>。</li>
-              <li><strong>分次扣抵</strong>：官方明載「每人每月最高可<strong>累計</strong>折抵 200 點」，可分次扣抵。</li>
-              <li><strong>排除品項</strong>：不得折抵<strong>香菸、禮券、儲值商品、金融服務、保險、農藥、化學肥料</strong>及其他經縣府公告不得補助之項目。</li>
+              <li><strong>統聯客運（3 條）</strong>：1621（臺中－高雄）、1630（西港－臺北）、1652（芳苑－臺北）。</li>
+              <li><strong>國光客運（3 條）</strong>：1828（彰化－臺北）、1829（員林－臺北）、1830（北斗－臺北）。</li>
+              <li>因屬劃位路線，須提前至<strong>直營場站人工窗口</strong>出示卡片購票折抵。</li>
+            </ul>
+            <div class="tip-box"><strong>停駛提醒：</strong>統聯 <strong>1615</strong>（彰化－臺北，2025/06/06 停駛）與 <strong>1616</strong>（員林－臺北，2025/10/28 停駛）均已停止營運，員林往返臺北請改搭國光 <strong>1829</strong>。</div>
+          </div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919）</a> · <a href="https://disp.cc/ptt/ChangHua/1f0LurPU" target="_blank" rel="noopener noreferrer">統聯 1616 停駛公告轉載</a></div>
+        </article>
+
+        <!-- 3. TRA -->
+        <article class="benefit-card" id="tra" data-cat="transport">
+          <div class="card-head">
+            <h3 class="card-title">🚆 臺鐵車資折抵</h3>
+            <span class="perk-pill pill-transport">每趟最高 45 點</span>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>自 <strong>2025/11/01</strong> 起，每趟次最高折抵由 30 點調高至 <strong>45 點（元）</strong>。</li>
+              <li><strong>起訖站規定</strong>：至少一站須在彰化縣內 <strong>9 站</strong> — 彰化、花壇、大村、員林、永靖、社頭、田中、二水、源泉（集集線），進出站須刷卡。</li>
+              <li><strong>可搭車種</strong>：區間車、區間快車、自強號、莒光號（對號列車限無座）。</li>
+              <li><strong>不能搭</strong>：太魯閣號、普悠瑪號、3000 型新自強號、觀光列車、團體列車及其他不發售無座票之專屬性列車。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581535&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9：簽約農漁會公告版 PDF</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581536&file=5&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9-1：代買申請須知 1151021 精進版</a> · <a href="https://www.chcg.gov.tw/TSO/hemei/04bulletin/bulletin02_con.aspx?bull_id=429592" target="_blank" rel="noopener noreferrer">和美鎮公所轉載公告</a></div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁（data_id=25532）</a></div>
         </article>
 
-        <!-- Item 3 -->
-        <article class="claim-card" id="item-3" data-status="ok">
+        <!-- 4. Taxi -->
+        <article class="benefit-card" id="taxi" data-cat="transport">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">3</span>2025 年起只配合悠遊卡，舊一卡通適用範圍限制</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
+            <h3 class="card-title">🚕 特約計程車（12 家車隊）</h3>
+            <span class="perk-pill pill-transport">每趟 85 點・日限 4 趟</span>
           </div>
           <div class="card-body">
             <ul>
-              <li>彰化縣社福 IC 卡自 <strong>114 年（2025 年）起</strong> 僅與<strong>悠遊卡公司</strong>合作。</li>
-              <li>舊版一卡通仍可用於指定乘車通路（公車、國道客運、計程車等）。</li>
-              <li>自 <strong>114/07/01 起</strong>，特約診所與簽約旅行社已撤除一卡通刷卡機；後續開辦之<strong>國民運動中心、簽約農漁會</strong>亦無法以舊一卡通扣點，須換發悠遊卡。</li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">社會處擴充功能暨 Q&amp;A 說明頁（data_id=25908）</a></div>
-        </article>
-
-        <!-- Item 4 -->
-        <article class="claim-card" id="item-4" data-status="warn">
-          <div class="card-head">
-            <h3 class="card-title"><span class="card-num">4</span>國道客運是否 6 條與統聯 1616 目前狀態</h3>
-            <span class="badge badge-warn">⚠️ 部分正確或有落差</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>早期（111/08/01）原納入 <strong>8 條</strong>路線（統聯 1615、1616、1621、1630、1652；國光 1828、1829、1830）。</li>
-              <li><strong>統聯 1615（彰化－臺北）</strong>已於 <strong>2025/06/06</strong> 停駛；<strong>統聯 1616（員林－臺北）</strong>因營運許可證屆期，已於 <strong>2025/10/28</strong> 正式停止營運（旅客改搭國光 1829）。</li>
-              <li>目前實際營運中且適用補助者確實為 <strong>6 條</strong>：統聯 <strong>1621、1630、1652</strong>（3 條）＋國光 <strong>1828、1829、1830</strong>（3 條），須至直營場站人工窗口購票劃位。</li>
-            </ul>
-            <div class="highlight-note"><strong>落差提醒：</strong>社會處官網附件 1 目前仍為 <strong>1140919</strong> 版本（早於 1616 停駛日 2025/10/28），故仍可見「6 條」與「含 1616」混用資訊。</div>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919 更新）</a> · 1616 停駛轉載：<a href="https://disp.cc/ptt/ChangHua/1f0LurPU" target="_blank" rel="noopener noreferrer">統聯 1616 停駛公告轉載</a></div>
-        </article>
-
-        <!-- Item 5 -->
-        <article class="claim-card" id="item-5" data-status="ok">
-          <div class="card-head">
-            <h3 class="card-title"><span class="card-num">5</span>臺鐵 2025/11/01 起調至 45 點、縣內 9 站與車種限制</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li>自 <strong>2025/11/01（114/11/01）起</strong>，每趟次最高補助由 30 點調高至 <strong>45 點（元）</strong>。</li>
-              <li>起站或訖站須至少一站位於彰化縣內 <strong>9 站</strong>：<strong>彰化、花壇、大村、員林、永靖、社頭、田中、二水、源泉</strong>（集集線），進出站須刷卡感應。</li>
-              <li><strong>車種限制</strong>：可搭區間車、區間快車、自強號、莒光號（對號列車限無座）；<strong>不可搭乘</strong>太魯閣列車、普悠瑪列車、3000 型新自強號、觀光列車、團體列車及其他不發售無座票之專屬性列車。</li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁（data_id=25532）</a> · <a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">擴充功能總覽（data_id=25908）</a></div>
-        </article>
-
-        <!-- Item 6 -->
-        <article class="claim-card" id="item-6" data-status="ok">
-          <div class="card-head">
-            <h3 class="card-title"><span class="card-num">6</span>特約計程車 2025/01/01 開辦、85 點每日 4 趟中彰投雲、12 家車隊與 55688</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>開辦日期</strong>：<strong>114 年（2025 年）1 月 1 日</strong>。</li>
-              <li><strong>額度與範圍</strong>：每趟次最高 <strong>85 點（元）</strong>、每日最多 <strong>4 趟次</strong>，起點或迄點須位於<strong>臺中市、彰化縣、南投縣、雲林縣</strong> 4 縣市轄內。</li>
-              <li><strong>台灣大車隊叫車</strong>：手機直撥 <strong>55688 按 9 再按 5</strong>（或 <code>04-4058888</code> 按 9 再按 5），並告知／設定使用長青幸福卡。</li>
-              <li><strong>車隊家數確認</strong>：開辦初期為 11 家；依據 115 年度最新「簽約車隊一覽表（<code>1150213</code>）」，已增至 <strong>12 家</strong>（新增雅客衛星車隊）。</li>
+              <li>自 <strong>2025/01/01</strong> 開辦，每趟最高折抵 <strong>85 點（元）</strong>，每日最多補助 <strong>4 趟</strong>。</li>
+              <li><strong>使用範圍</strong>：起點或迄點須位於<strong>臺中市、彰化縣、南投縣、雲林縣</strong> 4 縣市轄內。</li>
+              <li><strong>台灣大車隊叫車</strong>：手機直撥 <strong>55688 按 9 再按 5</strong>（或 <code>04-4058888</code> 按 9 再按 5），告知或設定使用長青幸福卡。</li>
             </ul>
             <details class="sub-list">
-              <summary>展開 115 年度最新 12 家簽約計程車隊與叫車專線</summary>
+              <summary>展開全部 12 家簽約車隊與叫車專線（1150213 更新）</summary>
               <ol>
                 <li>台灣大車隊：55688 按 9 再按 5 / 04-4058888 按 9 再按 5</li>
                 <li>和泰移動服務（yoxi）：04-23360787</li>
@@ -715,41 +666,43 @@
               </ol>
             </details>
           </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443403&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 6：簽約計程車車隊一覽表（1150213 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=489297&file=2&type=2&did=25555" target="_blank" rel="noopener noreferrer">特約計程車說明附件 PDF</a></div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443403&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 6：簽約計程車車隊一覽表（1150213 PDF）</a></div>
         </article>
 
-        <!-- Item 7 -->
-        <article class="claim-card" id="item-7" data-status="ok">
+        <!-- 5. Clinic -->
+        <article class="benefit-card" id="clinic" data-cat="medical">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">7</span>簽約診所 50/40 點限門診基本部分負擔與最新名冊 104 家</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
+            <h3 class="card-title">🏥 簽約診所就醫折抵（104 家）</h3>
+            <span class="perk-pill pill-medical">每次 50 / 40 點</span>
           </div>
           <div class="card-body">
             <ul>
-              <li><strong>折抵標準</strong>：至合約診所就醫，限折抵<strong>健保門診基本部分負擔費用</strong>；一般地區 <strong>50 點（元）</strong>、健保醫療資源缺乏地區 <strong>40 點（元）</strong>。</li>
-              <li><strong>最新名冊版本與家數</strong>：經直接抓取社會處官方頁面（<code>data_id=25908</code>），最新附件 2 官方檔名明載為「<strong>長青幸福卡-合約診所名單-1150610-104家</strong>」（117 KB PDF），確認官方最新版本日期為 <strong>115/06/10</strong>、總家數為 <strong>104 家</strong>。</li>
+              <li>至縣府簽約診所看診，限折抵<strong>健保門診基本部分負擔費用</strong>：一般地區 <strong>50 點</strong>、醫療資源缺乏地區 <strong>40 點</strong>。</li>
+              <li>最新官方合約名冊（<code>1150610</code> 更新）共有 <strong>104 家</strong>診所，掛號時請一併出示<strong>健保卡＋長青幸福卡（悠遊卡版）</strong>。</li>
             </ul>
-            <div class="ok-note"><strong>勘誤說明：</strong>先前第三方整理網頁曾誤植為「118 筆」或舊傳「89 家」，現已以社會處官網一次來源 PDF 檔名 <code>1150610-104家</code> 為準。</div>
           </div>
           <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443399&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 2：長青幸福卡合約診所名單（1150610-104家 PDF）</a></div>
         </article>
 
-        <!-- Item 8 -->
-        <article class="claim-card" id="item-8" data-status="warn">
+        <!-- 6. Travel -->
+        <article class="benefit-card" id="travel" data-cat="leisure">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">8</span>觀光旅遊 300 點、13 家旅行社、路線數與景點優惠</h3>
-            <span class="badge badge-warn">⚠️ 部分正確或有落差</span>
+            <h3 class="card-title">🗺️ 縣內觀光旅遊（30 條路線・13 家旅行社）</h3>
+            <span class="perk-pill pill-leisure">每趟折抵 300 點</span>
           </div>
           <div class="card-body">
             <ul>
-              <li><strong>每趟折抵</strong>：<strong>300 點（元）</strong>（車資及責任保險費）（✅）。</li>
-              <li><strong>旅行社 13 家（1150701）</strong>：附件 5 官方檔名明載「<strong>簽約旅行社一覽表-1150701-13家</strong>」（✅）。</li>
-              <li><strong>路線數</strong>：早期規劃為 <strong>11 條</strong>，後續已擴充至 <strong>30 條</strong>（附件 4：<code>1150610</code> 版本）。</li>
-              <li><strong>成團門檻</strong>：每團通常不得少於 <strong>15 人</strong>，且每車持長青幸福卡人數須佔總出團人數 <strong>1/2 以上</strong>（部分專案優惠門檻為 30 人）（✅）。</li>
+              <li>向縣府簽約旅行社報名精選一日遊，每趟可折抵車資及責任保險費 <strong>300 點（元）</strong>（僅限悠遊卡版）。</li>
+              <li><strong>成團門檻</strong>：每團至少 <strong>15 人</strong>，且每車持長青幸福卡人數須達總出團人數 <strong>1/2 以上</strong>（部分景點優惠門檻為 30 人）。</li>
+              <li><strong>景點門票加碼</strong>：
+                <ul>
+                  <li><strong>東勢林場</strong>：持卡入園優惠價 <strong>60 元</strong>（原價 250 元）。</li>
+                  <li><strong>成美文化園</strong>：團體 30 位以上入園費 <strong>150 元（內含 50 元抵用券）</strong>。</li>
+                </ul>
+              </li>
             </ul>
-            <div class="highlight-note"><strong>關鍵混淆：</strong>「150 元含 50 元抵用券」僅適用<strong>成美文化園</strong>（團體 30 位以上）；<strong>東勢林場</strong>官方新聞稿明載為<strong>入園費優待 60 元</strong>（原價 250 元），兩者不可混寫。</div>
             <details class="sub-list">
-              <summary>展開 115/07/01 官方 13 家簽約旅行社清單</summary>
+              <summary>展開全部 13 家簽約旅行社清單（1150701 更新）</summary>
               <ol>
                 <li>喬國旅行社有限公司</li>
                 <li>旺泉旅行社有限公司</li>
@@ -767,94 +720,118 @@
               </ol>
             </details>
           </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443402&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 5：簽約旅行社一覽表（1150701-13家 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=521000&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 4：規劃路線 1150610 PDF</a> · <a href="https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=378029" target="_blank" rel="noopener noreferrer">東勢林場 60 元官方新聞稿</a></div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443402&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 5：簽約旅行社一覽表（1150701-13家 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=521000&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 4：規劃路線 1150610</a> · <a href="https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=378029" target="_blank" rel="noopener noreferrer">東勢林場 60 元新聞稿</a></div>
         </article>
 
-        <!-- Item 9 -->
-        <article class="claim-card" id="item-9" data-status="ok">
+        <!-- 7. Sports Centers -->
+        <article class="benefit-card" id="sports" data-cat="leisure">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">9</span>國民運動中心 2026/08/01 起游泳 50 點、體適能 30 點（三館）</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
+            <h3 class="card-title">🏊 國民運動中心<span class="new-tag">2026/08 新制</span></h3>
+            <span class="perk-pill pill-leisure">游泳 50・體適能 30</span>
           </div>
           <div class="card-body">
             <ul>
-              <li>自 <strong>115 年（2026 年）8 月 1 日</strong>起開辦，適用一般開放時段門票：</li>
+              <li>自 <strong>115/08/01</strong> 起開辦，免限公益時段，一般開放時段即可刷卡（僅限悠遊卡版）：</li>
               <li><strong>游泳池</strong>：單次不限時入場，補助 <strong>50 點（元）</strong>。</li>
               <li><strong>體適能中心（健身房）</strong>：單次（上限 1 小時），補助 <strong>30 點（元）</strong>。</li>
-              <li>適用場館：<strong>彰北國民運動中心、彰南國民運動中心、和美全民運動館</strong>共三館。</li>
+              <li><strong>適用三館</strong>：彰北國民運動中心、彰南國民運動中心、和美全民運動館。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490068&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 7：縣內國民運動中心名單（1150727 更新 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁</a></div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490068&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 7：縣內國民運動中心名單（1150727 PDF）</a></div>
         </article>
 
-        <!-- Item 10 -->
-        <article class="claim-card" id="item-10" data-status="ok">
+        <!-- 8. Farmers' Associations -->
+        <article class="benefit-card" id="farmers" data-cat="daily">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">10</span>補卡費 79 元、每月限 1 次、臺銀彰化分行繳費帳號</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
+            <h3 class="card-title">🛒 簽約農漁會消費折抵<span class="new-tag">2026/10 新制</span></h3>
+            <span class="perk-pill pill-daily">每月最高 200 點</span>
           </div>
           <div class="card-body">
             <ul>
-              <li><strong>補卡費用</strong>：首次申請免費；遺失、毀損或個人因素補換卡須自負製卡費 <strong>新臺幣 79 元</strong>。</li>
-              <li><strong>次數限制</strong>：法規明定「<strong>每個月以一次為限</strong>」。</li>
-              <li><strong>匯款帳戶</strong>：<strong>臺灣銀行彰化分行</strong>、戶名<strong>彰化縣政府歲入存款戶</strong>、帳號 <code>016-038-094367</code>（備註欄註明「長青幸福卡補卡費-申請人姓名」）。</li>
-            </ul>
-            <div class="ok-note"><strong>法規原文依據（第 7 條第 4 款）：</strong>「長青幸福卡遺失、毀損或個人因素須補卡或換卡片種類時，補助對象應向戶籍所在地鄉（鎮、市）公所辦理掛失或停卡手續方可申請補發，每個月以一次為限，相關費用由補助對象負擔。」</div>
-          </div>
-          <div class="card-source">官方來源：<a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">主管法規查詢系統全文（FL048617）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490069&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 8：臺銀繳款電子三聯單 PDF</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=560699&file=2&type=2&did=25532" target="_blank" rel="noopener noreferrer">補換發申請繳款書 PDF</a></div>
-        </article>
-
-        <!-- Item 11 -->
-        <article class="claim-card" id="item-11" data-status="ok">
-          <div class="card-head">
-            <h3 class="card-title"><span class="card-num">11</span>轉借罰則、遺失未 10 日內掛失冒用與半年未領收回</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>法規名稱沿革</strong>：原《彰化縣老人及身心障礙者免費乘車補助辦法》，已於 <strong>115/08/11</strong> 以府行法字第 1150319766 號令修正發布，更名為<strong>《彰化縣老人及身心障礙者長青幸福卡乘車及各項補助辦法》</strong>。</li>
-              <li><strong>轉借罰則</strong>：限本人使用；第 1 次查獲自查獲日起<strong>停止補助半年</strong>，第 2 次查獲<strong>收回卡片且不得再申請使用</strong>。</li>
-              <li><strong>遺失未掛失冒用</strong>：遺失未於 <strong>10 日內</strong>辦理掛失而遭他人冒用，<strong>停止補助半年</strong>（未掛失前不得補發）。</li>
-              <li><strong>通知領卡未領</strong>：卡片製作完成，自第一次通知領卡日起<strong>半年內</strong>經鄉（鎮、市）公所通知<strong>兩次（2 次）</strong>未領取者，由縣府<strong>收回</strong>。</li>
+              <li>自 <strong>115/10/01</strong> 起開辦，涵蓋全縣 26 鄉鎮市、<strong>27 家農漁會、47 家門市及分部門市</strong>（僅限悠遊卡版）。</li>
+              <li><strong>扣抵方式</strong>：計入每月 1,000 點總額度內，每人每月最高累計折抵 <strong>200 點（元）</strong>，<strong>可分次扣抵</strong>，超出自付。</li>
+              <li><strong>排除品項</strong>：不得折抵<strong>香菸、禮券、儲值商品、金融服務、保險、農藥、化學肥料</strong>及其他經縣府公告不得補助之項目。</li>
+              <li><strong>行動不便代買</strong>：須事前依規定申請「代買證明」，由符合資格家屬代購（不可私下直接借卡）。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：<a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">法規全文（FL048617）</a> · <a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContentSource.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">法規沿革（115/08/11 修正）</a></div>
-        </article>
-
-        <!-- Item 12 -->
-        <article class="claim-card" id="item-12" data-status="ok">
-          <div class="card-head">
-            <h3 class="card-title"><span class="card-num">12</span>愛心陪伴卡半價規定與領卡時程雙軌落差</h3>
-            <span class="badge badge-ok">✅ 已證實</span>
-          </div>
-          <div class="card-body">
-            <ul>
-              <li><strong>愛心陪伴卡</strong>：須身障證明背面註記「必要陪伴者優惠措施」方可申請；<strong>無社福點數</strong>、<strong>無法單獨使用</strong>，須緊接愛心卡本人刷卡搭乘大眾運輸方享<strong>半價優惠</strong>。</li>
-              <li><strong>領卡時程確有法規與實務落差</strong>：
-                <ul>
-                  <li><strong>法規面</strong>（辦法第 7 條第 1 款）：明定「申請卡片核准<strong>一個月後</strong>」檢具申請表第二聯向原申請鄉（鎮、市）公所領取。</li>
-                  <li><strong>服務頁／實務面</strong>：公所或數位便民櫃臺線上申辦審核製卡約 <strong>7 至 10 個工作天</strong>；親至社會處（彰化市中興路 100 號 6 樓）臨櫃申辦可<strong>現場領卡</strong>。</li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="card-source">官方來源：<a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">主管法規查詢系統第 7 條第 1 款（FL048617）</a> · <a href="https://edesk.chcg.gov.tw/eservice/apply_mode_directions2?itemId=8" target="_blank" rel="noopener noreferrer">數位便民櫃臺線上申辦頁（itemId=8）</a></div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581535&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9：簽約農漁會公告版 PDF</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581536&file=5&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9-1：代買申請須知 1151021</a></div>
         </article>
 
       </section>
 
-      <div class="empty-state" id="emptyState">找不到符合目前篩選或關鍵字的項目。</div>
+      <div class="empty-state" id="emptyState">找不到符合目前分類或關鍵字的福利項目。</div>
 
-      <section class="callout-panel" id="caveats">
-        <h3>仍建議留意的兩個小落差</h3>
+      <section class="not-included" aria-label="不包含的常見項目">
+        <h3>這些常見項目「不能」用點數折抵</h3>
         <ul>
-          <li><strong>國道客運舊附件未更新（第 4 項）</strong>：社會處附件 1 仍停在 <code>1140919</code> 版（早於統聯 1616 停駛日 2025/10/28），實際搭乘請避開已停駛之 1615、1616，改搭現行 6 條營運路線或國光 1829。</li>
-          <li><strong>觀光景點優惠勿混寫（第 8 項）</strong>：「150 元含 50 元抵用券」僅適用成美文化園（團體 30 人以上）；東勢林場官方公告為入園費優待 60 元。</li>
+          <li><strong>一般健保藥局、大型醫院門診</strong>：醫療折抵僅限縣府簽約診所（104 家），不包含藥局或醫院。</li>
+          <li><strong>復康巴士</strong>：屬獨立預約接送與計費制度，無法使用長青幸福卡點數折抵。</li>
         </ul>
       </section>
 
+      <h2 id="apply">申辦、補卡與使用注意事項</h2>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>📝 怎麼申辦與領卡？</h3>
+          <ul>
+            <li><strong>公所或線上</strong>：戶籍地鄉鎮市公所，或<a href="https://edesk.chcg.gov.tw/eservice/apply_mode_directions2?itemId=8" target="_blank" rel="noopener noreferrer">數位便民櫃臺</a>線上申辦，實務製卡約 <strong>7–10 工作天</strong>。（註：法規第 7 條文字仍為「核准一個月後」領取。）</li>
+            <li><strong>現場快領</strong>：親至彰化縣政府社會處（彰化市中興路 100 號 6 樓）臨櫃申辦，可當場製卡領卡。</li>
+            <li><strong>應備文件</strong>：身分證正本（或戶口名簿）、印章、近 1 年內 2 吋半身照 2 張（身障者附證明；原住民附身分文件）。</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>💳 補卡與匯款資訊</h3>
+          <ul>
+            <li>首次申請免費；遺失、毀損或個人因素補換卡，製卡費 <strong>79 元</strong>，法規明定<strong>每月限補 1 次</strong>。</li>
+            <li>須先向電子票證公司掛失，再至臺銀臨櫃或匯款繳費：</li>
+            <li><strong>銀行</strong>：臺灣銀行彰化分行</li>
+            <li><strong>戶名</strong>：彰化縣政府歲入存款戶</li>
+            <li><strong>帳號</strong>：<code>016-038-094367</code>（備註：長青幸福卡補卡費-姓名）</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>🤝 愛心陪伴卡</h3>
+          <ul>
+            <li>身障證明背面註記「必要陪伴者優惠措施」者可申請。</li>
+            <li><strong>無社福點數</strong>、<strong>不能單獨使用</strong>，須緊接愛心卡本人刷卡搭乘大眾運輸，方可享有<strong>半價優惠</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>⚠️ 重要違規與收回規定</h3>
+          <ul>
+            <li><strong>轉借他人</strong>：第 1 次查獲停補助<strong>半年</strong>；第 2 次收回卡片且<strong>不得再申請</strong>。</li>
+            <li><strong>遺失未掛失遭冒用</strong>：未於 <strong>10 日內</strong>掛失遭冒用，停補助<strong>半年</strong>。</li>
+            <li><strong>通知未領卡</strong>：第一次通知領卡日起<strong>半年內</strong>通知 <strong>2 次</strong>未領，由縣府收回。</li>
+          </ul>
+        </div>
+      </div>
+
+      <details class="sub-list" id="sources" style="margin-top:26px;">
+        <summary>展開全部官方一次來源與附件 PDF 清單</summary>
+        <ul>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處長青幸福卡服務說明頁（data_id=25532）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">社會處擴充功能總覽與 Q&amp;A（data_id=25908）</a></li>
+          <li><a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">《彰化縣老人及身心障礙者長青幸福卡乘車及各項補助辦法》全文（FL048617）</a></li>
+          <li><a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContentSource.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">法規沿革（115/08/11 修正更名）</a></li>
+          <li><a href="https://edesk.chcg.gov.tw/eservice/apply_mode_directions2?itemId=8" target="_blank" rel="noopener noreferrer">數位便民櫃臺線上申辦頁（itemId=8）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919 更新）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443399&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 2：合約診所名單（1150610-104家）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=521000&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 4：縣內觀光旅遊規劃路線（1150610）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443402&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 5：簽約旅行社一覽表（1150701-13家）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443403&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 6：簽約計程車車隊一覽表（1150213）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490068&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 7：縣內國民運動中心名單（1150727）</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490069&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 8：臺銀繳款電子三聯單</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=560699&file=2&type=2&did=25532" target="_blank" rel="noopener noreferrer">補換發繳款書</a></li>
+          <li><a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581535&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9：簽約農漁會公告版</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581536&file=5&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9-1：代買須知 1151021</a></li>
+          <li><a href="https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=378029" target="_blank" rel="noopener noreferrer">東勢林場入園 60 元官方新聞稿</a> · <a href="https://www.chcg.gov.tw/TSO/hemei/04bulletin/bulletin02_con.aspx?bull_id=429592" target="_blank" rel="noopener noreferrer">和美鎮公所轉載農漁會公告</a></li>
+        </ul>
+      </details>
+
       <footer>
-        查核基準日：2027/01/01 · 本頁面僅彙整公開官方資訊供參考，實際補助標準與最新名冊以彰化縣政府社會處公告為準。
+        資料基準日：2027/01/01 · 內容均依彰化縣政府社會處與主管法規系統公開資料整理，實際補助與名冊請以官方最新公告為準。
       </footer>
     </div>
   </main>
@@ -862,7 +839,7 @@
   <script>
     (function () {
       var buttons = document.querySelectorAll(".filter-btn");
-      var cards = document.querySelectorAll(".claim-card");
+      var cards = document.querySelectorAll(".benefit-card");
       var searchInput = document.getElementById("searchInput");
       var emptyState = document.getElementById("emptyState");
       var currentFilter = "all";
@@ -872,11 +849,11 @@
         var visible = 0;
 
         cards.forEach(function (card) {
-          var status = card.getAttribute("data-status");
-          var matchStatus = currentFilter === "all" || status === currentFilter;
+          var cat = card.getAttribute("data-cat");
+          var matchCat = currentFilter === "all" || cat === currentFilter;
           var matchText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
 
-          if (matchStatus && matchText) {
+          if (matchCat && matchText) {
             card.classList.remove("is-hidden");
             visible += 1;
           } else {
