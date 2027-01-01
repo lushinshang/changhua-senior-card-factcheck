@@ -348,6 +348,7 @@
     <!-- Interactive Animated SVG 1,000-pt Simulator -->
     <section class="sim-card" id="simulator" aria-label="每月 1,000 點試算">
       <h2 class="sim-title">🧮 點點看：1,000 點夠用嗎？</h2>
+      <p style="margin:-6px 0 12px;text-align:center;font-size:14.5px;font-weight:700;color:#992b2b;">⚠️ 月底未用完歸零，不跨月累計</p>
       <div class="sim-donut-wrap">
         <svg width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="每月 1,000 點配置動態圓環">
           <circle cx="88" cy="88" r="66" fill="none" stroke="#ebe5db" stroke-width="22"></circle>
@@ -490,7 +491,7 @@
         usedText.textContent = total.toLocaleString("zh-TW");
         if (total <= LIMIT) {
           usedText.setAttribute("fill", "#1a1a1a");
-          statusEl.innerHTML = "剩餘 <strong>" + (LIMIT - total) + " 點</strong>";
+          statusEl.innerHTML = "剩餘 <strong>" + (LIMIT - total) + " 點</strong>（月底歸零，不累計）";
         } else {
           usedText.setAttribute("fill", "#992b2b");
           statusEl.innerHTML = "超過 <strong style=\"color:#992b2b;\">" + (total - LIMIT) + " 點</strong>";
