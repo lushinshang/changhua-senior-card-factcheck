@@ -131,8 +131,8 @@
 
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(1.9rem, 4.4vw, 2.8rem);
-      line-height: 1.24;
+      font-size: clamp(1.62rem, 4.2vw, 2.75rem);
+      line-height: 1.28;
       font-weight: 800;
       text-wrap: balance;
     }
@@ -426,13 +426,60 @@
       transform-origin: left center;
       animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .anim-bar-d1 { animation-delay: 0.05s; }
-    .anim-bar-d2 { animation-delay: 0.14s; }
-    .anim-bar-d3 { animation-delay: 0.23s; }
-    .anim-bar-d4 { animation-delay: 0.32s; }
-    .anim-bar-d5 { animation-delay: 0.41s; }
-    .anim-bar-d6 { animation-delay: 0.50s; }
-    .anim-bar-d7 { animation-delay: 0.59s; }
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-item {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 10px 12px;
+      align-items: center;
+    }
+    .bar-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .bar-track {
+      position: relative;
+      height: 26px;
+      background: var(--surface-muted);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      width: var(--w);
+      transform-origin: left center;
+      animation: growBar 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .bar-val {
+      position: absolute;
+      right: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .bar-val.on-dark {
+      left: 10px;
+      right: auto;
+      color: #fffdfa;
+    }
+    @media (max-width: 640px) {
+      .bar-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .bar-label {
+        font-size: 13.5px;
+      }
+    }
 
     .flow-line {
       stroke-dasharray: 6 6;
@@ -527,7 +574,7 @@
     .sim-reset:hover { border-color: var(--accent); color: var(--accent); }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-bar, .flow-line { animation: none; }
+      .bar-fill, .anim-bar, .flow-line { animation: none; }
       .sim-arc { transition: none; }
       html { scroll-behavior: auto; }
     }
@@ -620,7 +667,7 @@
     <div class="content-col">
       <header class="hero">
         <div class="eyebrow">2027 最新整理・附官方原文連結</div>
-        <h1>彰化縣長青幸福卡有哪些福利？</h1>
+        <h1>彰化縣長青幸福卡<br>有哪些福利？</h1>
         <p class="hero-lead">一張卡每月自動匯入 <strong>1,000 點</strong>（1 點＝1 元），從搭公車、火車、計程車，到看診、運動、旅遊跟農漁會買菜都能折抵。這頁幫你一次整理好 8 大類補助與使用眉角。</p>
         <div class="meta-row">
           <span>📅 資料基準日：2027/01/01（民國 116 年 1 月 1 日）</span>
@@ -655,50 +702,57 @@
       <section class="visual-card" aria-label="單次與每月補助額度動態長條圖">
         <h3>📊 一張圖看懂：各項目最高能抵多少點？</h3>
         <p class="visual-caption">所有項目共用每月 1,000 點總額度（超出金額以自費錢包或現金支付）。</p>
-        <svg viewBox="0 0 680 260" width="100%" role="img" aria-label="各項福利最高折抵點數動態長條圖">
-          <g font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#1a1a1a">
-            <!-- subtle gridlines -->
-            <line x1="175" y1="8" x2="175" y2="254" stroke="#e2dbd0" stroke-width="1"></line>
-            <line x1="315" y1="8" x2="315" y2="254" stroke="#f0ebe2" stroke-width="1" stroke-dasharray="3 3"></line>
-            <line x1="455" y1="8" x2="455" y2="254" stroke="#f0ebe2" stroke-width="1" stroke-dasharray="3 3"></line>
-            <line x1="595" y1="8" x2="595" y2="254" stroke="#f0ebe2" stroke-width="1" stroke-dasharray="3 3"></line>
-
-            <!-- Travel 300 -->
-            <text x="0" y="28" font-weight="600">觀光旅遊（每趟）</text>
-            <rect class="anim-bar anim-bar-d1" x="175" y="14" width="420" height="20" rx="6" fill="#6d4c9a"></rect>
-            <text x="604" y="29" font-weight="700" fill="#6d4c9a">300 點</text>
-
-            <!-- Farmers 200 -->
-            <text x="0" y="64" font-weight="600">農漁會（每月上限）</text>
-            <rect class="anim-bar anim-bar-d2" x="175" y="50" width="280" height="20" rx="6" fill="#8a5300"></rect>
-            <text x="464" y="65" font-weight="700" fill="#8a5300">200 點</text>
-
-            <!-- Taxi 85 -->
-            <text x="0" y="100" font-weight="600">特約計程車（每趟）</text>
-            <rect class="anim-bar anim-bar-d3" x="175" y="86" width="119" height="20" rx="6" fill="#1f5f8b"></rect>
-            <text x="303" y="101" font-weight="700" fill="#1f5f8b">85 點 × 4 趟/日</text>
-
-            <!-- Clinic 50 -->
-            <text x="0" y="136" font-weight="600">合約診所（每次）</text>
-            <rect class="anim-bar anim-bar-d4" x="175" y="122" width="70" height="20" rx="6" fill="#8b3a3a"></rect>
-            <text x="254" y="137" font-weight="700" fill="#8b3a3a">50 點（偏鄉 40 點）</text>
-
-            <!-- Swim 50 -->
-            <text x="0" y="172" font-weight="600">運動中心・游泳（次）</text>
-            <rect class="anim-bar anim-bar-d5" x="175" y="158" width="70" height="20" rx="6" fill="#6d4c9a"></rect>
-            <text x="254" y="173" font-weight="700" fill="#6d4c9a">50 點（不限時）</text>
-
-            <!-- TRA 45 -->
-            <text x="0" y="208" font-weight="600">臺鐵（每趟）</text>
-            <rect class="anim-bar anim-bar-d6" x="175" y="194" width="63" height="20" rx="6" fill="#1f5f8b"></rect>
-            <text x="247" y="209" font-weight="700" fill="#1f5f8b">45 點（縣內 9 站）</text>
-
-            <!-- Gym 30 -->
-            <text x="0" y="244" font-weight="600">運動中心・體適能（次）</text>
-            <rect class="anim-bar anim-bar-d7" x="175" y="230" width="42" height="20" rx="6" fill="#6d4c9a"></rect>
-            <text x="226" y="245" font-weight="700" fill="#6d4c9a">30 點（上限 1 小時）</text>
-          </g>
-        </svg>
+        <div class="bar-list">
+          <div class="bar-item">
+            <span class="bar-label">觀光旅遊（每趟）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="--w:100%;background:#6d4c9a;"></div>
+              <span class="bar-val on-dark">300 點</span>
+            </div>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">農漁會（每月上限）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="--w:66.7%;background:#8a5300;"></div>
+              <span class="bar-val on-dark">200 點</span>
+            </div>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">特約計程車（每趟）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="--w:28.3%;background:#1f5f8b;"></div>
+              <span class="bar-val">85 點 × 4 趟/日</span>
+            </div>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">合約診所（每次）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="--w:16.7%;background:#8b3a3a;"></div>
+              <span class="bar-val">50 點（偏鄉 40 點）</span>
+            </div>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">運動中心・游泳（次）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="--w:16.7%;background:#6d4c9a;"></div>
+              <span class="bar-val">50 點（不限時）</span>
+            </div>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">臺鐵（每趟）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="--w:15%;background:#1f5f8b;"></div>
+              <span class="bar-val">45 點（縣內 9 站）</span>
+            </div>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">運動中心・體適能（次）</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="--w:10%;background:#6d4c9a;"></div>
+              <span class="bar-val">30 點（上限 1 小時）</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="visual-card" id="simulator" aria-label="每月 1,000 點互動試算器">
