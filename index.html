@@ -36,9 +36,93 @@
       background: var(--bg);
       color: var(--text);
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 16px;
-      line-height: 1.68;
+      font-size: 18px;
+      line-height: 1.7;
       letter-spacing: 0;
+    }
+
+    /* Summary Banner + Lightbox */
+    figure.summary-figure {
+      margin: 18px auto 8px;
+      padding: 0 16px;
+      max-width: 820px;
+      text-align: center;
+    }
+    figure.summary-figure img {
+      width: 100%;
+      max-width: 720px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 14px;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #f9f7f4;
+      box-shadow: 0 8px 28px rgba(26, 26, 26, 0.1);
+      cursor: zoom-in;
+      border: 1px solid var(--border);
+    }
+    figure.summary-figure figcaption {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 640px) {
+      figure.summary-figure img {
+        aspect-ratio: 9 / 16;
+        max-width: 360px;
+      }
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(26, 26, 26, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-hint {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    .icon-transport { background: var(--transport-bg); }
+    .icon-medical   { background: var(--medical-bg); }
+    .icon-leisure   { background: var(--leisure-bg); }
+    .icon-daily     { background: var(--daily-bg); }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      flex: 1 1 240px;
     }
 
     a {
@@ -646,6 +730,14 @@
   </style>
 </head>
 <body>
+  <figure class="summary-figure">
+    <picture>
+      <source media="(max-width: 640px)" srcset="images/summary-mobile.png">
+      <img src="images/summary-desktop.png" alt="彰化縣長青幸福卡一圖看懂 8 大福利資訊圖表：每月 1,000 點，公車、國道客運、臺鐵、計程車、診所、觀光旅遊、運動中心、農漁會">
+    </picture>
+    <figcaption>👆 點擊圖片可放大看大字版</figcaption>
+  </figure>
+
   <nav class="sticky-nav" aria-label="章節導覽">
     <div class="sticky-nav-inner">
       <a class="nav-brand" href="#top">彰化長青幸福卡</a>
@@ -882,7 +974,10 @@
         <!-- 1. Bus -->
         <article class="benefit-card" id="bus" data-cat="transport">
           <div class="card-head">
-            <h3 class="card-title">🚌 市區公車／一般公路客運</h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-transport" aria-hidden="true">🚌</span>
+              <h3 class="card-title">市區公車／一般公路客運</h3>
+            </div>
             <span class="perk-pill pill-transport">全額折抵</span>
           </div>
           <div class="card-body">
@@ -898,7 +993,10 @@
         <!-- 2. Highway Bus -->
         <article class="benefit-card" id="highway" data-cat="transport">
           <div class="card-head">
-            <h3 class="card-title">🛣️ 國道客運（現行 6 條）</h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-transport" aria-hidden="true">🛣️</span>
+              <h3 class="card-title">國道客運（現行 6 條）</h3>
+            </div>
             <span class="perk-pill pill-transport">全額折抵</span>
           </div>
           <div class="card-body">
@@ -915,7 +1013,10 @@
         <!-- 3. TRA -->
         <article class="benefit-card" id="tra" data-cat="transport">
           <div class="card-head">
-            <h3 class="card-title">🚆 臺鐵車資折抵</h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-transport" aria-hidden="true">🚆</span>
+              <h3 class="card-title">臺鐵車資折抵</h3>
+            </div>
             <span class="perk-pill pill-transport">每趟最高 45 點</span>
           </div>
           <div class="card-body">
@@ -932,7 +1033,10 @@
         <!-- 4. Taxi -->
         <article class="benefit-card" id="taxi" data-cat="transport">
           <div class="card-head">
-            <h3 class="card-title">🚕 特約計程車（12 家車隊）</h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-transport" aria-hidden="true">🚕</span>
+              <h3 class="card-title">特約計程車（12 家車隊）</h3>
+            </div>
             <span class="perk-pill pill-transport">每趟 85 點・日限 4 趟</span>
           </div>
           <div class="card-body">
@@ -965,7 +1069,10 @@
         <!-- 5. Clinic -->
         <article class="benefit-card" id="clinic" data-cat="medical">
           <div class="card-head">
-            <h3 class="card-title">🏥 簽約診所就醫折抵（104 家）</h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-medical" aria-hidden="true">🏥</span>
+              <h3 class="card-title">簽約診所就醫折抵（104 家）</h3>
+            </div>
             <span class="perk-pill pill-medical">每次 50 / 40 點</span>
           </div>
           <div class="card-body">
@@ -980,7 +1087,10 @@
         <!-- 6. Travel -->
         <article class="benefit-card" id="travel" data-cat="leisure">
           <div class="card-head">
-            <h3 class="card-title">🗺️ 縣內觀光旅遊（30 條路線・13 家旅行社）</h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-leisure" aria-hidden="true">🗺️</span>
+              <h3 class="card-title">縣內觀光旅遊（30 條路線・13 家旅行社）</h3>
+            </div>
             <span class="perk-pill pill-leisure">每趟折抵 300 點</span>
           </div>
           <div class="card-body">
@@ -1019,7 +1129,10 @@
         <!-- 7. Sports Centers -->
         <article class="benefit-card" id="sports" data-cat="leisure">
           <div class="card-head">
-            <h3 class="card-title">🏊 國民運動中心<span class="new-tag">2026/08 新制</span></h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-leisure" aria-hidden="true">🏊</span>
+              <h3 class="card-title">國民運動中心<span class="new-tag">2026/08 新制</span></h3>
+            </div>
             <span class="perk-pill pill-leisure">游泳 50・體適能 30</span>
           </div>
           <div class="card-body">
@@ -1036,7 +1149,10 @@
         <!-- 8. Farmers' Associations -->
         <article class="benefit-card" id="farmers" data-cat="daily">
           <div class="card-head">
-            <h3 class="card-title">🛒 簽約農漁會消費折抵<span class="new-tag">2026/10 新制</span></h3>
+            <div class="title-wrap">
+              <span class="card-icon icon-daily" aria-hidden="true">🛒</span>
+              <h3 class="card-title">簽約農漁會消費折抵<span class="new-tag">2026/10 新制</span></h3>
+            </div>
             <span class="perk-pill pill-daily">每月最高 200 點</span>
           </div>
           <div class="card-body">
@@ -1129,7 +1245,32 @@
     </div>
   </main>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視資訊圖">
+    <span class="lightbox-hint">點擊或按 Esc 關閉</span>
+    <img src="" alt="">
+  </div>
+
   <script>
+    // Lightbox click-to-enlarge (uses currentSrc for 16:9 desktop vs 9:16 mobile)
+    (function () {
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = lightbox.querySelector("img");
+      function openLightbox(img) {
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add("is-open");
+      }
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightboxImg.src = "";
+      }
+      document.querySelectorAll("figure.summary-figure img").forEach(function (img) {
+        img.addEventListener("click", function () { openLightbox(img); });
+      });
+      lightbox.addEventListener("click", closeLightbox);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+    })();
+
     (function () {
       var buttons = document.querySelectorAll(".filter-btn");
       var cards = document.querySelectorAll(".benefit-card");
