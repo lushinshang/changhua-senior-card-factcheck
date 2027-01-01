@@ -390,7 +390,7 @@
       color: var(--text-secondary);
     }
 
-    /* SVG Bar Chart */
+    /* SVG Bar Chart & Interactive Animations */
     .visual-card {
       margin-top: 22px;
       background: var(--surface);
@@ -404,9 +404,132 @@
       font-size: 1.05rem;
     }
     .visual-caption {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 13.5px;
       color: var(--text-secondary);
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-bar {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-bar-d1 { animation-delay: 0.05s; }
+    .anim-bar-d2 { animation-delay: 0.14s; }
+    .anim-bar-d3 { animation-delay: 0.23s; }
+    .anim-bar-d4 { animation-delay: 0.32s; }
+    .anim-bar-d5 { animation-delay: 0.41s; }
+    .anim-bar-d6 { animation-delay: 0.50s; }
+    .anim-bar-d7 { animation-delay: 0.59s; }
+
+    .flow-line {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.2s linear infinite;
+    }
+
+    .sim-arc {
+      transition: stroke-dasharray 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      background: var(--surface-muted);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .sim-row label {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sim-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .sim-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sim-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sim-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sim-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-footer {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .sim-reset {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .sim-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-bar, .flow-line { animation: none; }
+      .sim-arc { transition: none; }
+      html { scroll-behavior: auto; }
     }
 
     /* Info Grid */
@@ -468,6 +591,7 @@
     @media (max-width: 640px) {
       .quick-stats { grid-template-columns: 1fr; }
       .info-grid { grid-template-columns: 1fr; }
+      .sim-grid { grid-template-columns: 1fr; }
       .controls { flex-direction: column; align-items: stretch; }
       .search-input { max-width: none; }
       .benefit-card { padding: 16px; }
@@ -528,45 +652,160 @@
         </ul>
       </section>
 
-      <section class="visual-card" aria-label="單次與每月補助額度比較圖">
-        <h3>一張圖看懂：各項目最高能抵多少點？</h3>
+      <section class="visual-card" aria-label="單次與每月補助額度動態長條圖">
+        <h3>📊 一張圖看懂：各項目最高能抵多少點？</h3>
         <p class="visual-caption">所有項目共用每月 1,000 點總額度（超出金額以自費錢包或現金支付）。</p>
-        <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="各項福利最高折抵點數長條圖：觀光旅遊300點、農漁會每月200點、計程車85點、診所50點、運動中心游泳50點、臺鐵45點、運動中心體適能30點">
+        <svg viewBox="0 0 680 260" width="100%" role="img" aria-label="各項福利最高折抵點數動態長條圖">
           <g font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" font-size="13" fill="#1a1a1a">
+            <!-- subtle gridlines -->
+            <line x1="175" y1="8" x2="175" y2="254" stroke="#e2dbd0" stroke-width="1"></line>
+            <line x1="315" y1="8" x2="315" y2="254" stroke="#f0ebe2" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="455" y1="8" x2="455" y2="254" stroke="#f0ebe2" stroke-width="1" stroke-dasharray="3 3"></line>
+            <line x1="595" y1="8" x2="595" y2="254" stroke="#f0ebe2" stroke-width="1" stroke-dasharray="3 3"></line>
+
             <!-- Travel 300 -->
             <text x="0" y="28" font-weight="600">觀光旅遊（每趟）</text>
-            <rect x="175" y="14" width="420" height="20" rx="6" fill="#6d4c9a"></rect>
+            <rect class="anim-bar anim-bar-d1" x="175" y="14" width="420" height="20" rx="6" fill="#6d4c9a"></rect>
             <text x="604" y="29" font-weight="700" fill="#6d4c9a">300 點</text>
 
             <!-- Farmers 200 -->
             <text x="0" y="64" font-weight="600">農漁會（每月上限）</text>
-            <rect x="175" y="50" width="280" height="20" rx="6" fill="#8a5300"></rect>
+            <rect class="anim-bar anim-bar-d2" x="175" y="50" width="280" height="20" rx="6" fill="#8a5300"></rect>
             <text x="464" y="65" font-weight="700" fill="#8a5300">200 點</text>
 
             <!-- Taxi 85 -->
             <text x="0" y="100" font-weight="600">特約計程車（每趟）</text>
-            <rect x="175" y="86" width="119" height="20" rx="6" fill="#1f5f8b"></rect>
+            <rect class="anim-bar anim-bar-d3" x="175" y="86" width="119" height="20" rx="6" fill="#1f5f8b"></rect>
             <text x="303" y="101" font-weight="700" fill="#1f5f8b">85 點 × 4 趟/日</text>
 
             <!-- Clinic 50 -->
             <text x="0" y="136" font-weight="600">合約診所（每次）</text>
-            <rect x="175" y="122" width="70" height="20" rx="6" fill="#8b3a3a"></rect>
+            <rect class="anim-bar anim-bar-d4" x="175" y="122" width="70" height="20" rx="6" fill="#8b3a3a"></rect>
             <text x="254" y="137" font-weight="700" fill="#8b3a3a">50 點（偏鄉 40 點）</text>
 
             <!-- Swim 50 -->
             <text x="0" y="172" font-weight="600">運動中心・游泳（次）</text>
-            <rect x="175" y="158" width="70" height="20" rx="6" fill="#6d4c9a"></rect>
+            <rect class="anim-bar anim-bar-d5" x="175" y="158" width="70" height="20" rx="6" fill="#6d4c9a"></rect>
             <text x="254" y="173" font-weight="700" fill="#6d4c9a">50 點（不限時）</text>
 
             <!-- TRA 45 -->
             <text x="0" y="208" font-weight="600">臺鐵（每趟）</text>
-            <rect x="175" y="194" width="63" height="20" rx="6" fill="#1f5f8b"></rect>
+            <rect class="anim-bar anim-bar-d6" x="175" y="194" width="63" height="20" rx="6" fill="#1f5f8b"></rect>
             <text x="247" y="209" font-weight="700" fill="#1f5f8b">45 點（縣內 9 站）</text>
 
             <!-- Gym 30 -->
             <text x="0" y="244" font-weight="600">運動中心・體適能（次）</text>
-            <rect x="175" y="230" width="42" height="20" rx="6" fill="#6d4c9a"></rect>
+            <rect class="anim-bar anim-bar-d7" x="175" y="230" width="42" height="20" rx="6" fill="#6d4c9a"></rect>
             <text x="226" y="245" font-weight="700" fill="#6d4c9a">30 點（上限 1 小時）</text>
+          </g>
+        </svg>
+      </section>
+
+      <section class="visual-card" id="simulator" aria-label="每月 1,000 點互動試算器">
+        <h3>🎛️ 互動試算：每月 1,000 點怎麼搭最划算？</h3>
+        <p class="visual-caption">點按「＋／－」搭配你的日常行程，動態圓環會即時計算已用與剩餘點數。</p>
+        <div class="sim-grid">
+          <div style="display:flex;justify-content:center;">
+            <svg width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="每月 1,000 點配置動態圓環圖">
+              <circle cx="88" cy="88" r="66" fill="none" stroke="#ebe5db" stroke-width="20"></circle>
+              <circle id="arc-travel"  class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#6d4c9a" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+              <circle id="arc-farmers" class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#8a5300" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+              <circle id="arc-taxi"    class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#1f5f8b" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+              <circle id="arc-clinic"  class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#8b3a3a" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+              <circle id="arc-swim"    class="sim-arc" cx="88" cy="88" r="66" fill="none" stroke="#2c5e4f" stroke-width="20" stroke-dasharray="0 414.69" transform="rotate(-90 88 88)"></circle>
+              <text id="sim-used-text" x="88" y="83" text-anchor="middle" font-size="25" font-weight="800" fill="#1a1a1a">0</text>
+              <text x="88" y="105" text-anchor="middle" font-size="12.5" font-weight="600" fill="#524f49">/ 1,000 點</text>
+            </svg>
+          </div>
+          <div>
+            <div class="sim-controls">
+              <div class="sim-row">
+                <label><span class="sim-dot" style="background:#6d4c9a;"></span>觀光旅遊（300 點/趟）</label>
+                <div class="sim-stepper">
+                  <button class="sim-btn" type="button" data-key="travel" data-delta="-1" aria-label="減少觀光旅遊">−</button>
+                  <span class="sim-val" id="val-travel">1</span>
+                  <button class="sim-btn" type="button" data-key="travel" data-delta="1" aria-label="增加觀光旅遊">＋</button>
+                </div>
+              </div>
+              <div class="sim-row">
+                <label><span class="sim-dot" style="background:#8a5300;"></span>農漁會（200 點上限）</label>
+                <div class="sim-stepper">
+                  <button class="sim-btn" type="button" data-key="farmers" data-delta="-1" aria-label="減少農漁會">−</button>
+                  <span class="sim-val" id="val-farmers">1</span>
+                  <button class="sim-btn" type="button" data-key="farmers" data-delta="1" aria-label="增加農漁會">＋</button>
+                </div>
+              </div>
+              <div class="sim-row">
+                <label><span class="sim-dot" style="background:#1f5f8b;"></span>計程車（85 點/趟）</label>
+                <div class="sim-stepper">
+                  <button class="sim-btn" type="button" data-key="taxi" data-delta="-1" aria-label="減少計程車">−</button>
+                  <span class="sim-val" id="val-taxi">2</span>
+                  <button class="sim-btn" type="button" data-key="taxi" data-delta="1" aria-label="增加計程車">＋</button>
+                </div>
+              </div>
+              <div class="sim-row">
+                <label><span class="sim-dot" style="background:#8b3a3a;"></span>合約診所（50 點/次）</label>
+                <div class="sim-stepper">
+                  <button class="sim-btn" type="button" data-key="clinic" data-delta="-1" aria-label="減少診所">−</button>
+                  <span class="sim-val" id="val-clinic">2</span>
+                  <button class="sim-btn" type="button" data-key="clinic" data-delta="1" aria-label="增加診所">＋</button>
+                </div>
+              </div>
+              <div class="sim-row">
+                <label><span class="sim-dot" style="background:#2c5e4f;"></span>游泳池（50 點/次）</label>
+                <div class="sim-stepper">
+                  <button class="sim-btn" type="button" data-key="swim" data-delta="-1" aria-label="減少游泳">−</button>
+                  <span class="sim-val" id="val-swim">2</span>
+                  <button class="sim-btn" type="button" data-key="swim" data-delta="1" aria-label="增加游泳">＋</button>
+                </div>
+              </div>
+            </div>
+            <div class="sim-footer">
+              <span id="sim-status">剩餘 <strong>130 點</strong>（可再搭臺鐵 2 趟或運動中心）</span>
+              <button class="sim-reset" id="simReset" type="button">重設範例</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="visual-card" aria-label="刷卡通路判斷流程圖">
+        <h3>🧭 3 秒判斷：我手上的卡能不能在這裡刷？</h3>
+        <p class="visual-caption">由上往下看，一眼分清「悠遊卡版／舊一卡通」與「不適用項目」。</p>
+        <svg viewBox="0 0 360 310" width="100%" style="max-width:420px;display:block;margin:0 auto;" role="img" aria-label="彰化縣長青幸福卡刷卡適用流程圖">
+          <g font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" text-anchor="middle">
+            <!-- Top node -->
+            <rect x="75" y="10" width="210" height="44" rx="12" fill="#2c5e4f"></rect>
+            <text x="180" y="37" font-size="14" font-weight="700" fill="#fffdfa">每月 1,000 點長青幸福卡</text>
+
+            <!-- Connectors down -->
+            <line class="flow-line" x1="120" y1="54" x2="72" y2="96" stroke="#1f5f8b" stroke-width="2.5"></line>
+            <line class="flow-line" x1="180" y1="54" x2="180" y2="96" stroke="#8a5300" stroke-width="2.5"></line>
+            <line class="flow-line" x1="240" y1="54" x2="288" y2="96" stroke="#992b2b" stroke-width="2.5"></line>
+
+            <!-- Left: All cards -->
+            <rect x="8" y="96" width="128" height="72" rx="12" fill="#e7f1f8" stroke="#1f5f8b" stroke-width="1.5"></rect>
+            <text x="72" y="118" font-size="12.5" font-weight="800" fill="#1f5f8b">兩版皆可刷</text>
+            <text x="72" y="138" font-size="11.5" fill="#1a1a1a">公車 / 國道客運</text>
+            <text x="72" y="155" font-size="11.5" fill="#1a1a1a">臺鐵 / 計程車</text>
+
+            <!-- Center: EasyCard only -->
+            <rect x="144" y="96" width="128" height="92" rx="12" fill="#fdf3df" stroke="#8a5300" stroke-width="1.5"></rect>
+            <text x="208" y="118" font-size="12.5" font-weight="800" fill="#8a5300">僅限悠遊卡版</text>
+            <text x="208" y="138" font-size="11.5" fill="#1a1a1a">合約診所（104家）</text>
+            <text x="208" y="155" font-size="11.5" fill="#1a1a1a">簽約旅行社（13家）</text>
+            <text x="208" y="172" font-size="11.5" fill="#1a1a1a">運動中心 / 農漁會</text>
+
+            <!-- Right: Not supported -->
+            <rect x="280" y="96" width="72" height="72" rx="12" fill="#f9ecec" stroke="#992b2b" stroke-width="1.5"></rect>
+            <text x="316" y="118" font-size="12" font-weight="800" fill="#992b2b">不能刷</text>
+            <text x="316" y="138" font-size="11" fill="#5b2020">藥局/醫院</text>
+            <text x="316" y="155" font-size="11" fill="#5b2020">復康巴士</text>
+
+            <!-- Bottom advice -->
+            <line class="flow-line" x1="208" y1="188" x2="208" y2="222" stroke="#2c5e4f" stroke-width="2.5"></line>
+            <rect x="28" y="224" width="304" height="68" rx="12" fill="#e6f0ec" stroke="#2c5e4f" stroke-width="1.5"></rect>
+            <text x="180" y="249" font-size="13" font-weight="800" fill="#2c5e4f">舊版「一卡通」持有者建議</text>
+            <text x="180" y="271" font-size="12" fill="#1a1a1a">請攜帶證件與 79 元換發悠遊卡，解鎖完整 8 大類！</text>
           </g>
         </svg>
       </section>
@@ -874,6 +1113,70 @@
       });
 
       searchInput.addEventListener("input", applyFilters);
+    })();
+
+    // Monthly 1,000-point animated SVG donut simulator
+    (function () {
+      var C = 2 * Math.PI * 66; // 414.69
+      var LIMIT = 1000;
+      var defs = [
+        { key: "travel",  pts: 300, max: 3 },
+        { key: "farmers", pts: 200, max: 1 },
+        { key: "taxi",    pts: 85,  max: 12 },
+        { key: "clinic",  pts: 50,  max: 10 },
+        { key: "swim",    pts: 50,  max: 10 }
+      ];
+      var state = { travel: 1, farmers: 1, taxi: 2, clinic: 2, swim: 2 };
+      var usedText = document.getElementById("sim-used-text");
+      var statusEl = document.getElementById("sim-status");
+
+      function render() {
+        var total = 0;
+        var offset = 0;
+        defs.forEach(function (d) {
+          var val = state[d.key];
+          var pts = val * d.pts;
+          total += pts;
+          document.getElementById("val-" + d.key).textContent = String(val);
+
+          var clampedPts = Math.min(pts, Math.max(0, LIMIT - (total - pts)));
+          var seg = (clampedPts / LIMIT) * C;
+          var arc = document.getElementById("arc-" + d.key);
+          arc.setAttribute("stroke-dasharray", seg.toFixed(2) + " " + C.toFixed(2));
+          arc.setAttribute("stroke-dashoffset", (-offset).toFixed(2));
+          offset += seg;
+        });
+
+        usedText.textContent = total.toLocaleString("zh-TW");
+        if (total <= LIMIT) {
+          usedText.setAttribute("fill", "#1a1a1a");
+          var remain = LIMIT - total;
+          statusEl.innerHTML = "剩餘 <strong>" + remain + " 點</strong>（月底未用完歸零，不跨月累計）";
+        } else {
+          usedText.setAttribute("fill", "#992b2b");
+          statusEl.innerHTML = "超過上限 <strong style=\"color:#992b2b;\">" + (total - LIMIT) + " 點</strong>（超出部分需自費）";
+        }
+      }
+
+      document.querySelectorAll(".sim-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-key");
+          var delta = parseInt(btn.getAttribute("data-delta"), 10);
+          var def = defs.find(function (d) { return d.key === key; });
+          var next = state[key] + delta;
+          if (next < 0) next = 0;
+          if (next > def.max) next = def.max;
+          state[key] = next;
+          render();
+        });
+      });
+
+      document.getElementById("simReset").addEventListener("click", function () {
+        state = { travel: 1, farmers: 1, taxi: 2, clinic: 2, swim: 2 };
+        render();
+      });
+
+      render();
     })();
   </script>
 </body>
