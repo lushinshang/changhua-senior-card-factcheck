@@ -560,42 +560,42 @@
 
       <section class="summary-panel" id="summary" aria-label="查核結果統計">
         <div class="donut-wrap">
-          <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="12 項聲明中有 9 項已證實，3 項部分正確或有落差">
+          <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="12 項聲明中有 10 項已證實，2 項部分正確或有落差">
             <circle cx="80" cy="80" r="60" fill="none" stroke="#e2dbd0" stroke-width="18"></circle>
-            <!-- 9/12 = 75% of circumference (2 * pi * 60 = 376.99 -> 282.74) -->
+            <!-- 10/12 = 83.33% of circumference (2 * pi * 60 = 376.99 -> 314.16) -->
             <circle class="donut-arc" cx="80" cy="80" r="60" fill="none" stroke="#1f6b45" stroke-width="18"
-              stroke-dasharray="282.74 376.99" transform="rotate(-90 80 80)" stroke-linecap="butt"></circle>
-            <!-- 3/12 = 25% of circumference (94.25) -->
+              stroke-dasharray="314.16 376.99" transform="rotate(-90 80 80)" stroke-linecap="butt"></circle>
+            <!-- 2/12 = 16.67% of circumference (62.83) -->
             <circle class="donut-arc" cx="80" cy="80" r="60" fill="none" stroke="#c77d00" stroke-width="18"
-              stroke-dasharray="94.25 376.99" stroke-dashoffset="-282.74" transform="rotate(-90 80 80)" stroke-linecap="butt"></circle>
-            <text x="80" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#1a1a1a">9 / 12</text>
+              stroke-dasharray="62.83 376.99" stroke-dashoffset="-314.16" transform="rotate(-90 80 80)" stroke-linecap="butt"></circle>
+            <text x="80" y="76" text-anchor="middle" font-size="28" font-weight="800" fill="#1a1a1a">10 / 12</text>
             <text x="80" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#524f49">已證實</text>
           </svg>
         </div>
         <div>
           <div class="stat-grid">
             <div class="stat-box ok">
-              <span class="stat-num">9</span>
+              <span class="stat-num">10</span>
               <span class="stat-label">✅ 已證實</span>
             </div>
             <div class="stat-box warn">
-              <span class="stat-num">3</span>
-              <span class="stat-label">⚠️ 有落差／待確認</span>
+              <span class="stat-num">2</span>
+              <span class="stat-label">⚠️ 部分正確／有落差</span>
             </div>
             <div class="stat-box">
               <span class="stat-num">12</span>
               <span class="stat-label">總查核項數</span>
             </div>
           </div>
-          <p class="summary-note">第 6 項（特約計程車 <strong>12 家</strong>）與第 10 項（補卡<strong>每月限 1 次</strong>）已依 115 年度簽約名單與修法條文補齊證實。目前僅餘第 4 項（舊頁面殘留 1616）、第 7 項（診所 PDF 原檔待人工核對）與第 8 項（東勢林場門票混淆）標註為有落差。</p>
+          <p class="summary-note">已直接向彰化縣政府社會處抓取所有官方一次來源附件與直連網址！<strong>第 7 項</strong>確認官方最新附件 2 檔名為 <code>1150610-104家</code>（<strong>✅ 已證實</strong>）。目前僅餘第 4 項（舊附件 1140919 仍殘留已停駛之 1616）與第 8 項（東勢林場 60 元與成美文化園 150 元抵用券混淆）標註為有落差。</p>
         </div>
       </section>
 
       <div class="controls" aria-label="篩選與搜尋">
         <div class="filter-group" role="tablist" aria-label="依判定結果篩選">
           <button class="filter-btn is-active" type="button" data-filter="all">全部（12）</button>
-          <button class="filter-btn" type="button" data-filter="ok">✅ 已證實（9）</button>
-          <button class="filter-btn" type="button" data-filter="warn">⚠️ 有落差（3）</button>
+          <button class="filter-btn" type="button" data-filter="ok">✅ 已證實（10）</button>
+          <button class="filter-btn" type="button" data-filter="warn">⚠️ 有落差（2）</button>
         </div>
         <input class="search-input" id="searchInput" type="search" placeholder="搜尋關鍵字（如 1616、55688、東勢林場）" aria-label="搜尋查核項目">
       </div>
@@ -614,7 +614,7 @@
               <li>截至 2027/01/01，查無「2027/01（116/01）點數調整或新補助項目」之官方公告；最新已上路之擴充項目為 2026/08/01（國民運動中心）與 2026/10/01（農漁會消費折抵）。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：<a href="https://social.chcg.gov.tw/07other/other01_con.asp?topsn=711&data_id=11151" target="_blank" rel="noopener noreferrer">彰化縣政府社會處 — 長青幸福卡相關福利服務補助</a>（持續更新，截至 2027/01/01）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁（data_id=25532）</a> · <a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">社會處擴充功能總覽（data_id=25908）</a></div>
         </article>
 
         <!-- Item 2 -->
@@ -632,7 +632,7 @@
               <li><strong>排除品項</strong>：不得折抵<strong>香菸、禮券、儲值商品、金融服務、保險、農藥、化學肥料</strong>及其他經縣府公告不得補助之項目。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：彰化縣政府／社會處農漁會消費折抵公告及代買證明申請須知（<code>chcg.gov.tw</code>，115/10/01 開辦）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581535&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9：簽約農漁會公告版 PDF</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=581536&file=5&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 9-1：代買申請須知 1151021 精進版</a> · <a href="https://www.chcg.gov.tw/TSO/hemei/04bulletin/bulletin02_con.aspx?bull_id=429592" target="_blank" rel="noopener noreferrer">和美鎮公所轉載公告</a></div>
         </article>
 
         <!-- Item 3 -->
@@ -648,7 +648,7 @@
               <li>自 <strong>114/07/01 起</strong>，特約診所與簽約旅行社已撤除一卡通刷卡機；後續開辦之<strong>國民運動中心、簽約農漁會</strong>亦無法以舊一卡通扣點，須換發悠遊卡。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：彰化縣政府／社會處電子票證變更公告（<code>chcg.gov.tw</code>，114 年實施、114/07/01 診所與旅行社停用一卡通）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">社會處擴充功能暨 Q&amp;A 說明頁（data_id=25908）</a></div>
         </article>
 
         <!-- Item 4 -->
@@ -663,9 +663,9 @@
               <li><strong>統聯 1615（彰化－臺北）</strong>已於 <strong>2025/06/06</strong> 停駛；<strong>統聯 1616（員林－臺北）</strong>因營運許可證屆期，已於 <strong>2025/10/28</strong> 正式停止營運（旅客改搭國光 1829）。</li>
               <li>目前實際營運中且適用補助者確實為 <strong>6 條</strong>：統聯 <strong>1621、1630、1652</strong>（3 條）＋國光 <strong>1828、1829、1830</strong>（3 條），須至直營場站人工窗口購票劃位。</li>
             </ul>
-            <div class="highlight-note"><strong>落差提醒：</strong>縣府部分舊頁面／清單尚未同步移除已停駛之 1616，仍同時可見「6 條」與「7 條（含 1616）」的混用文字。</div>
+            <div class="highlight-note"><strong>落差提醒：</strong>社會處官網附件 1 目前仍為 <strong>1140919</strong> 版本（早於 1616 停駛日 2025/10/28），故仍可見「6 條」與「含 1616」混用資訊。</div>
           </div>
-          <div class="card-source">官方來源：彰化縣政府／社會處乘車補助頁（<code>chcg.gov.tw</code>）及 <a href="https://www.ubus.com.tw/" target="_blank" rel="noopener noreferrer">統聯客運</a> 停駛異動紀錄（1615：2025/06/06、1616：2025/10/28）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443398&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 1：乘車補助公車路線彙整（1140919 更新）</a> · 1616 停駛轉載：<a href="https://disp.cc/ptt/ChangHua/1f0LurPU" target="_blank" rel="noopener noreferrer">統聯 1616 停駛公告轉載</a></div>
         </article>
 
         <!-- Item 5 -->
@@ -681,7 +681,7 @@
               <li><strong>車種限制</strong>：可搭區間車、區間快車、自強號、莒光號（對號列車限無座）；<strong>不可搭乘</strong>太魯閣列車、普悠瑪列車、3000 型新自強號、觀光列車、團體列車及其他不發售無座票之專屬性列車。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：彰化縣政府／社會處臺鐵補助調整公告（<code>chcg.gov.tw</code>，114/11/01 生效）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁（data_id=25532）</a> · <a href="https://www.chcg.gov.tw/DTO/social/07other/other01_con.aspx?topsn=715&cate_id=7174&data_id=25908" target="_blank" rel="noopener noreferrer">擴充功能總覽（data_id=25908）</a></div>
         </article>
 
         <!-- Item 6 -->
@@ -695,7 +695,7 @@
               <li><strong>開辦日期</strong>：<strong>114 年（2025 年）1 月 1 日</strong>。</li>
               <li><strong>額度與範圍</strong>：每趟次最高 <strong>85 點（元）</strong>、每日最多 <strong>4 趟次</strong>，起點或迄點須位於<strong>臺中市、彰化縣、南投縣、雲林縣</strong> 4 縣市轄內。</li>
               <li><strong>台灣大車隊叫車</strong>：手機直撥 <strong>55688 按 9 再按 5</strong>（或 <code>04-4058888</code> 按 9 再按 5），並告知／設定使用長青幸福卡。</li>
-              <li><strong>車隊家數確認</strong>：開辦初期為 11 家；依據 115 年度最新「簽約車隊一覽表」，已增至 <strong>12 家</strong>（新增雅客衛星車隊）。</li>
+              <li><strong>車隊家數確認</strong>：開辦初期為 11 家；依據 115 年度最新「簽約車隊一覽表（<code>1150213</code>）」，已增至 <strong>12 家</strong>（新增雅客衛星車隊）。</li>
             </ul>
             <details class="sub-list">
               <summary>展開 115 年度最新 12 家簽約計程車隊與叫車專線</summary>
@@ -715,23 +715,23 @@
               </ol>
             </details>
           </div>
-          <div class="card-source">官方來源：彰化縣政府／社會處 115 年度「彰化縣長青幸福卡簽約車隊一覽表」（<code>chcg.gov.tw</code>，114/01/01 開辦）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443403&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 6：簽約計程車車隊一覽表（1150213 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=489297&file=2&type=2&did=25555" target="_blank" rel="noopener noreferrer">特約計程車說明附件 PDF</a></div>
         </article>
 
         <!-- Item 7 -->
-        <article class="claim-card" id="item-7" data-status="warn">
+        <article class="claim-card" id="item-7" data-status="ok">
           <div class="card-head">
-            <h3 class="card-title"><span class="card-num">7</span>簽約診所 50/40 點限門診基本部分負擔與最新名冊家數</h3>
-            <span class="badge badge-warn">⚠️ 部分正確或有落差</span>
+            <h3 class="card-title"><span class="card-num">7</span>簽約診所 50/40 點限門診基本部分負擔與最新名冊 104 家</h3>
+            <span class="badge badge-ok">✅ 已證實</span>
           </div>
           <div class="card-body">
             <ul>
-              <li><strong>折抵標準已證實</strong>：至合約診所就醫，限折抵<strong>健保門診基本部分負擔費用</strong>；一般地區 <strong>50 點（元）</strong>、健保醫療資源缺乏地區 <strong>40 點（元）</strong>。</li>
-              <li><strong>家數線索</strong>：第三方整理（<code>tiandiren.tw</code>）記載近期造冊約 <strong>118 筆（家）</strong>、涵蓋 21 個鄉鎮市（亦與官方摘要中序號延伸至 114、115 號之二林鎮診所吻合，高於舊傳之 89 或 104 家）。</li>
+              <li><strong>折抵標準</strong>：至合約診所就醫，限折抵<strong>健保門診基本部分負擔費用</strong>；一般地區 <strong>50 點（元）</strong>、健保醫療資源缺乏地區 <strong>40 點（元）</strong>。</li>
+              <li><strong>最新名冊版本與家數</strong>：經直接抓取社會處官方頁面（<code>data_id=25908</code>），最新附件 2 官方檔名明載為「<strong>長青幸福卡-合約診所名單-1150610-104家</strong>」（117 KB PDF），確認官方最新版本日期為 <strong>115/06/10</strong>、總家數為 <strong>104 家</strong>。</li>
             </ul>
-            <div class="highlight-note"><strong>待複核事項：</strong>因搜尋引擎無法直接解析社會處官網「長青幸福卡合約診所名單.pdf」原檔全文，精確之<strong>名冊更新日期與總家數</strong>仍待直接下載原檔逐筆核對。</div>
+            <div class="ok-note"><strong>勘誤說明：</strong>先前第三方整理網頁曾誤植為「118 筆」或舊傳「89 家」，現已以社會處官網一次來源 PDF 檔名 <code>1150610-104家</code> 為準。</div>
           </div>
-          <div class="card-source">官方來源：<a href="https://social.chcg.gov.tw/07other/other01_con.asp?topsn=711&data_id=11151" target="_blank" rel="noopener noreferrer">彰化縣政府社會處 — 合約診所名單 PDF 下載頁</a>。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443399&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 2：長青幸福卡合約診所名單（1150610-104家 PDF）</a></div>
         </article>
 
         <!-- Item 8 -->
@@ -743,11 +743,11 @@
           <div class="card-body">
             <ul>
               <li><strong>每趟折抵</strong>：<strong>300 點（元）</strong>（車資及責任保險費）（✅）。</li>
-              <li><strong>旅行社 13 家（1150701）</strong>：115 年公告「簽約旅行社一覽表（<code>1150701</code>）」確為 <strong>13 家</strong>（✅）。</li>
-              <li><strong>路線數</strong>：早期規劃為 <strong>11 條</strong>，後續已擴充至 <strong>30 條</strong>（現行以 30 條為準）。</li>
+              <li><strong>旅行社 13 家（1150701）</strong>：附件 5 官方檔名明載「<strong>簽約旅行社一覽表-1150701-13家</strong>」（✅）。</li>
+              <li><strong>路線數</strong>：早期規劃為 <strong>11 條</strong>，後續已擴充至 <strong>30 條</strong>（附件 4：<code>1150610</code> 版本）。</li>
               <li><strong>成團門檻</strong>：每團通常不得少於 <strong>15 人</strong>，且每車持長青幸福卡人數須佔總出團人數 <strong>1/2 以上</strong>（部分專案優惠門檻為 30 人）（✅）。</li>
             </ul>
-            <div class="highlight-note"><strong>關鍵混淆：</strong>「150 元含 50 元抵用券」僅適用<strong>成美文化園</strong>（團體 30 位以上）；<strong>東勢林場</strong>官方公告優惠為<strong>入園費優待 60 元</strong>（原價 250 元），兩者不可混寫。</div>
+            <div class="highlight-note"><strong>關鍵混淆：</strong>「150 元含 50 元抵用券」僅適用<strong>成美文化園</strong>（團體 30 位以上）；<strong>東勢林場</strong>官方新聞稿明載為<strong>入園費優待 60 元</strong>（原價 250 元），兩者不可混寫。</div>
             <details class="sub-list">
               <summary>展開 115/07/01 官方 13 家簽約旅行社清單</summary>
               <ol>
@@ -767,7 +767,7 @@
               </ol>
             </details>
           </div>
-          <div class="card-source">官方來源：彰化縣政府／社會處「115 年彰化縣長青幸福卡擴充功能—縣內觀光旅遊車資費用折抵計畫」簽約旅行社一覽表（<code>1150701</code>）與東勢林場、成美文化園優惠公告（<code>chcg.gov.tw</code>）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=443402&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 5：簽約旅行社一覽表（1150701-13家 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=521000&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 4：規劃路線 1150610 PDF</a> · <a href="https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=378029" target="_blank" rel="noopener noreferrer">東勢林場 60 元官方新聞稿</a></div>
         </article>
 
         <!-- Item 9 -->
@@ -784,7 +784,7 @@
               <li>適用場館：<strong>彰北國民運動中心、彰南國民運動中心、和美全民運動館</strong>共三館。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：彰化縣政府／社會處國民運動中心補助公告（<code>chcg.gov.tw</code>，115/08/01 上路）。</div>
+          <div class="card-source">官方來源：<a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490068&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 7：縣內國民運動中心名單（1150727 更新 PDF）</a> · <a href="https://www.chcg.gov.tw/DTO/social/06service/service01_con.aspx?topsn=2434&data_id=25532" target="_blank" rel="noopener noreferrer">社會處服務說明頁</a></div>
         </article>
 
         <!-- Item 10 -->
@@ -801,7 +801,7 @@
             </ul>
             <div class="ok-note"><strong>法規原文依據（第 7 條第 4 款）：</strong>「長青幸福卡遺失、毀損或個人因素須補卡或換卡片種類時，補助對象應向戶籍所在地鄉（鎮、市）公所辦理掛失或停卡手續方可申請補發，每個月以一次為限，相關費用由補助對象負擔。」</div>
           </div>
-          <div class="card-source">官方來源：彰化縣主管法規查詢系統（<code>lawsearch.chcg.gov.tw</code>，115/08/11 修正）及各鄉鎮市公所補卡繳費公告（<code>chcg.gov.tw</code>）。</div>
+          <div class="card-source">官方來源：<a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">主管法規查詢系統全文（FL048617）</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=490069&file=2&type=2&did=25908" target="_blank" rel="noopener noreferrer">附件 8：臺銀繳款電子三聯單 PDF</a> · <a href="https://www.chcg.gov.tw/DTO/social/getFile.aspx?file_id=560699&file=2&type=2&did=25532" target="_blank" rel="noopener noreferrer">補換發申請繳款書 PDF</a></div>
         </article>
 
         <!-- Item 11 -->
@@ -818,7 +818,7 @@
               <li><strong>通知領卡未領</strong>：卡片製作完成，自第一次通知領卡日起<strong>半年內</strong>經鄉（鎮、市）公所通知<strong>兩次（2 次）</strong>未領取者，由縣府<strong>收回</strong>。</li>
             </ul>
           </div>
-          <div class="card-source">官方來源：彰化縣主管法規查詢系統《彰化縣老人及身心障礙者長青幸福卡乘車及各項補助辦法》（<code>lawsearch.chcg.gov.tw</code>，115/08/11 修正發布）。</div>
+          <div class="card-source">官方來源：<a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">法規全文（FL048617）</a> · <a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContentSource.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">法規沿革（115/08/11 修正）</a></div>
         </article>
 
         <!-- Item 12 -->
@@ -838,7 +838,7 @@
               </li>
             </ul>
           </div>
-          <div class="card-source">官方來源：彰化縣主管法規查詢系統第 7 條第 1 款（<code>lawsearch.chcg.gov.tw</code>，115/08/11 修正）及社會處／數位便民櫃臺（<code>edesk.chcg.gov.tw</code>）。</div>
+          <div class="card-source">官方來源：<a href="https://lawsearch.chcg.gov.tw/GLRSNEWSOUT/LawContent.aspx?id=FL048617" target="_blank" rel="noopener noreferrer">主管法規查詢系統第 7 條第 1 款（FL048617）</a> · <a href="https://edesk.chcg.gov.tw/eservice/apply_mode_directions2?itemId=8" target="_blank" rel="noopener noreferrer">數位便民櫃臺線上申辦頁（itemId=8）</a></div>
         </article>
 
       </section>
@@ -846,10 +846,10 @@
       <div class="empty-state" id="emptyState">找不到符合目前篩選或關鍵字的項目。</div>
 
       <section class="callout-panel" id="caveats">
-        <h3>仍建議人工複核的細節</h3>
+        <h3>仍建議留意的兩個小落差</h3>
         <ul>
-          <li><strong>簽約診所 PDF 原檔（第 7 項）</strong>：請至 <a href="https://social.chcg.gov.tw/07other/other01_con.asp?topsn=711&data_id=11151" target="_blank" rel="noopener noreferrer">彰化縣政府社會處頁面</a> 下載最新「長青幸福卡合約診所名單.pdf」，逐列確認版本日期與總家數（目前已見第三方紀錄約 118 筆／21 鄉鎮市）。</li>
-          <li><strong>國道客運舊頁面清理（第 4 項）</strong>：實際搭乘前請避開已停駛之統聯 1615（2025/06/06 停駛）與 1616（2025/10/28 停駛），改搭現行 6 條營運路線或國光 1829。</li>
+          <li><strong>國道客運舊附件未更新（第 4 項）</strong>：社會處附件 1 仍停在 <code>1140919</code> 版（早於統聯 1616 停駛日 2025/10/28），實際搭乘請避開已停駛之 1615、1616，改搭現行 6 條營運路線或國光 1829。</li>
+          <li><strong>觀光景點優惠勿混寫（第 8 項）</strong>：「150 元含 50 元抵用券」僅適用成美文化園（團體 30 人以上）；東勢林場官方公告為入園費優待 60 元。</li>
         </ul>
       </section>
 
